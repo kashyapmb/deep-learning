@@ -4,6 +4,8 @@ DL.lesson({
   body: String.raw`
 <p>You do not need all of mathematics for deep learning. You need two ideas: <b>slopes</b> (to know in which direction to change a weight) and <b>matrices</b> (to calculate many neurons at once).</p>
 <h2>The derivative is a slope</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/derivative-and-chain-rule.jpg" src="videos/derivative-and-chain-rule.mp4" aria-label="Video lesson: derivatives and the chain rule"></video><figcaption>Video lesson, 17 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>1.</b> $f(x) = (2x-1)^3$. Outer slope $3(2x-1)^2$, inner slope $2$: $f'(x) = 3(2x-1)^2\cdot 2 = 6(2x-1)^2$.</p><p><b>2.</b> $f(x) = e^{x^2}$. Outer slope $e^{x^2}$, inner slope $2x$: $f'(x) = 2x\,e^{x^2}$.</p></details>
 <p>The derivative $f'(x)$ tells you how fast $f$ changes at the point $x$. If you move a tiny step $h$ to the right, how much does $f$ go up or down?</p>
 $$f'(x) = \lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$$
 <div class="box"><b>Worked example: the derivative of x²</b>
