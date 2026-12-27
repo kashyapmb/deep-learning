@@ -294,6 +294,8 @@ $$\text{min-max: } x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}} \qquad \text{z-
 </ul>
 
 <h2>Classic models in one minute each</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/classic-models.jpg" src="videos/classic-models.mp4" aria-label="Video lesson: Classic models"></video><figcaption>Video lesson, 19 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>Before the split: $1-0.5^2-0.5^2 = 0.5$. Both groups: $1-0.8^2-0.2^2 = 0.32$. The gain is $0.5-0.32 = 0.18$.</p></details>
 <h3>Linear regression</h3><p>Draws the line (or plane) with the smallest squared error through the data and predicts a number. <a href="#/l/04-1">Lecture 04-1</a> explains it.</p>
 <ul><li><b>Univariate</b> (one input): $h_\theta(x) = \theta_0 + \theta_1 x$. Example: rent from the size of the flat.</li><li><b>Multivariate</b> ($n$ inputs): $h_\theta(x) = \theta_0 + \theta_1x_1 + \dots + \theta_nx_n$. Example: rent from size, age and distance to the centre.</li></ul>
 <p>The Greek letter $\theta$ (theta) stands for the parameters that the model learns. $\theta_0$ is the start value (bias), the others are weights.</p>
