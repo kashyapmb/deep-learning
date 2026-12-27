@@ -86,6 +86,8 @@ $$\frac{\partial f}{\partial x_1}(x) = \lim_{h\to0}\frac{f(x_1+h,\,x_2,\dots,x_n
 <tr><td>the bend changes: <b>inflection point</b></td><td>has its own minimum or maximum</td><td>$x = 2$, $f'' = 0$ and changes its sign</td></tr>
 </table></div>
 <h2>Finding minima</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/finding-minima.jpg" src="videos/finding-minima.mp4" aria-label="Video lesson: finding minima with the Hessian"></video><figcaption>Video lesson, 17 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>$f(x_1,x_2) = x_1^2 + 4x_1x_2 + x_2^2$. Gradient: $(2x_1 + 4x_2,\; 4x_1 + 2x_2)^T = 0$ only at $(0,0)$.</p><p>$H = \begin{pmatrix}2&4\\4&2\end{pmatrix}$, $\det(H-\lambda I) = (2-\lambda)^2 - 16 = 0$, so $2-\lambda = \pm4$ and the eigenvalues are $6$ and $-2$.</p><p>One is positive and one is negative: $(0,0)$ is a <b>saddle point</b>.</p></details>
 <p>A point $a$ is a <b>local minimum</b> if $f(a) \le f(x)$ for all $x$ in a small area around $a$. It is a <b>global minimum</b> if $f(a) \le f(x)$ for <b>all</b> $x$. Picture two valleys: both have a lowest point, but only the deeper one is the global minimum.</p>
 <p>At a smooth minimum the slope is 0. So $\nabla f(a) = 0$ is <b>necessary</b>. Such a point is called a <b>critical point</b>. But it is not enough: it can also be a maximum or a <b>saddle point</b>.</p>
 <p>To decide, look at the second derivatives. For several variables they form the <b>Hessian matrix</b> $H$. In row $i$ and column $j$ you first derive by $x_i$ and then by $x_j$:</p>
