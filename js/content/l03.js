@@ -183,6 +183,8 @@ $$f(\lambda a+(1-\lambda)b) < \lambda f(a)+(1-\lambda)f(b) = f(a)$$
 <p>The loss of linear, logistic and softmax regression is convex. The loss of a deep network is <b>not</b> convex. That is why training is harder there.</p>
 
 <h2>Matrices: many calculations at once</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/matrices.jpg" src="videos/matrices.mp4" aria-label="Video lesson: matrices and norms"></video><figcaption>Video lesson, 17 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>1.</b> Row times column: $\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}1&4\\2&0\end{pmatrix} = \begin{pmatrix}2\cdot1+1\cdot2 & 2\cdot4+1\cdot0\\ 0\cdot1+3\cdot2 & 0\cdot4+3\cdot0\end{pmatrix} = \begin{pmatrix}4&8\\6&0\end{pmatrix}$</p><p><b>2.</b> $x=(6,8)^T$: $\|x\|_1 = 6+8 = 14$, $\|x\|_2 = \sqrt{36+64} = 10$. Unit vector: $\frac{1}{10}x = (0.6,\,0.8)^T$. Check: $\sqrt{0.36+0.64} = 1$.</p></details>
 <p>An $m\times n$ matrix has $m$ rows and $n$ columns. The <b>transpose</b> $A^T$ swaps rows and columns. A matrix is <b>symmetric</b> if $A = A^T$. For example, $X^TX$ is always symmetric.</p>
 <div class="box"><b>The easy operations</b>
 <p>$A = \begin{pmatrix}1&2\\3&4\end{pmatrix}$ and $B = \begin{pmatrix}0&-1\\2&1\end{pmatrix}$:</p>
