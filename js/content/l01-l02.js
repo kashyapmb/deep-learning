@@ -237,6 +237,7 @@ DL.lesson({
 <div class="box"><b>Example</b><p>Spam filter: T = sort emails, E = emails already marked as spam or not spam, P = percentage of correctly sorted emails.</p></div>
 
 <h2>Four ways to learn</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/four-ways-to-learn.jpg" src="videos/four-ways-to-learn.mp4" aria-label="Video lesson: four ways to learn"></video><figcaption>Video lesson, 8 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
 <div class="table"><table>
 <tr><th>Type</th><th>What the data looks like</th><th>Example</th></tr>
 <tr><td><b>Supervised</b></td><td>Every sample has a label (the correct answer)</td><td>Photos labelled "cat" or "dog"; flat size with rent</td></tr>
@@ -264,6 +265,8 @@ DL.lesson({
 </ol>
 
 <h2>The machine learning pipeline</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/machine-learning-pipeline.jpg" src="videos/machine-learning-pipeline.mp4" aria-label="Video lesson: the machine learning pipeline and scaling"></video><figcaption>Video lesson, 9 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>Min-max scaling of 20 for the values 10, 20, 60: the minimum is 10 and the maximum is 60.</p><p>$$x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}} = \frac{20 - 10}{60 - 10} = \frac{10}{50} = 0.2$$</p></details>
 <ol>
 <li><b>Data acquisition:</b> record images, sound or sensor values and store them as numbers. One sample is a long list of $n$ numbers.</li>
 <li><b>Preprocessing:</b> clean, transform, scale, and split into training, validation and test set. The list becomes shorter ($m$ numbers, $m \ll n$).</li>
