@@ -101,6 +101,8 @@ DL.lesson({
 </table></div>
 
 <h2>From brain cell to artificial neuron</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/artificial-neuron.jpg" src="videos/artificial-neuron.mp4" aria-label="Video lesson: the artificial neuron and the McCulloch-Pitts neuron"></video><figcaption>Video lesson, 14 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>$y = x_1$ AND NOT $x_2$: $x_1$ is an <b>excitatory</b> input, $x_2$ is an <b>inhibitory</b> input, and the threshold is $\Theta = 1$.</p><div class="table"><table><tr><th>$x_1$</th><th>$x_2$</th><th>Why</th><th>$y$</th></tr><tr><td>0</td><td>0</td><td>sum $0 < 1$</td><td>0</td></tr><tr><td>0</td><td>1</td><td>the inhibitory input is 1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>sum $1 \ge 1$, nothing blocks</td><td>1</td></tr><tr><td>1</td><td>1</td><td>the inhibitory input is 1</td><td>0</td></tr></table></div></details>
 <p>A <b>biological neuron</b> has four parts that you should know:</p>
 <ul>
 <li><b>Dendrites:</b> many short branches. They <i>receive</i> electrical signals from other neurons.</li>
@@ -157,6 +159,8 @@ $$g(x) = \sum_{i=1}^n x_i, \qquad y = f(g(x)) = \begin{cases}1 & \text{if } g(x)
 
 <p>A perceptron can have several output neurons. Neuron number $q$ calculates $f\big(\sum_i w_{iq}x_i + b_q\big)$. The weight $w_{iq}$ belongs to the connection from input $i$ to neuron $q$. There are only two layers: the input layer and the output layer. Every input is connected to every output neuron.</p>
 <h2>The XOR problem</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/xor.jpg" src="videos/xor.mp4" aria-label="Video lesson: the XOR problem"></video><figcaption>Video lesson, 14 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>With OR as the output neuron, $y = 1$ as soon as $h_1$ <b>or</b> $h_2$ is 1.</p><div class="table"><table><tr><th>$x_1$</th><th>$x_2$</th><th>$h_1$ (OR)</th><th>$h_2$ (NAND)</th><th>$h_1$ OR $h_2$</th></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></table></div><p>All four outputs are 1. That is not XOR, so the output neuron must be AND.</p></details>
 <p>For two inputs, $w_1x_1 + w_2x_2 + b = 0$ is a <b>straight line</b>. The neuron says 1 on one side and 0 on the other side. Problems that can be solved with one straight line are called <b>linearly separable</b>.</p>
 <p><b>AND</b> and <b>OR</b> are linearly separable. Draw the four points with $x_1$ to the right and $x_2$ up, then draw the border $x_1 + x_2 = \Theta$. For AND it goes through $(2,0)$ and $(0,2)$: only the point $(1,1)$ reaches it. For OR it goes through $(1,0)$ and $(0,1)$: only $(0,0)$ stays below it.</p>
 <p><b>XOR</b> means "exactly one of the two": the outputs for $(0,0), (0,1), (1,0), (1,1)$ are 0, 1, 1, 0. The two 1-points lie in opposite corners. No straight line can separate them from the two 0-points.</p>
