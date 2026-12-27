@@ -45,6 +45,8 @@ $$X = \begin{pmatrix}1&1\\1&2\\1&3\end{pmatrix},\quad X^TX = \begin{pmatrix}3&6\
 <p>We solve $3\theta_0 + 6\theta_1 = 10$ and $6\theta_0 + 14\theta_1 = 23$. Two times the first equation subtracted from the second: $2\theta_1 = 3$. So $\theta_1 = 1.5$ and $\theta_0 = \frac13$. The line is $\hat y = 0.33 + 1.5x$.</p></div>
 
 <h2>Gradient descent: walk downhill</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/gradient-descent.jpg" src="videos/gradient-descent.mp4" aria-label="Video lesson: gradient descent"></video><figcaption>Video lesson, 13 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>$w = 4$, $\alpha = 0.1$. Gradient: $L'(4) = \frac{14}{3}(4-2) = \frac{28}{3} \approx 9.33$. It is positive, so $w$ must decrease: $w_{new} = 4 - 0.1\cdot9.33 \approx 3.067$. The loss falls from $9.33$ to $\frac73(3.067-2)^2 \approx 2.65$.</p></details>
 <p>For most models there is no direct solution. Then we walk downhill in small steps. This is called <b>gradient descent</b> or the <b>gradient method</b>:</p>
 $$\theta^{(k)} = \theta^{(k-1)} - \alpha\,\nabla L\big(\theta^{(k-1)}\big)$$
 <p>$\alpha$ is the <b>learning rate</b>, the size of the step. (The slides sometimes call it $\eta$. It is the same thing.) For linear regression the full rule is $\theta^{(k)} = \theta^{(k-1)} - \frac{\alpha}{m}\left(X^TX\,\theta^{(k-1)} - X^Ty\right)$.</p>

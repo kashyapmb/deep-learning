@@ -195,4 +195,7 @@ details > div { padding-bottom: .5rem; }
 .opt.wrong .mark { color: var(--back); }
 .why { margin: .85rem 0 0; }
 .why:not(:empty) { background: var(--panel); border-radius: var(--radius-s); padding: .85rem 1.1rem; }
-
+.lesson-video { margin: 1.25rem 0 1rem; }
+.lesson-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); }
+.lesson-video figcaption { margin-top: .5rem; color: var(--soft); font-size: .97rem; line-height: 1.5; }
+@media print { .lesson-video { display: none; } }

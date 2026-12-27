@@ -20,6 +20,7 @@ Upload only this folder. The course PDFs and exercises are for private use and m
 - Calculations and cards: `js/train/`
 - Pages: `js/pages/`. The list of addresses is in `js/app.js`
 - Animations: `js/widgets/`
+- Video lessons: `videos/`, shown with `<figure class="lesson-video">` in the lecture text
 - Colours and basic layout: `css/style.css`. Pages, phones and print: `css/pages.css`. Animations: `css/widgets.css`
 
 After a change, run the tests in the folder above this one: `node --test website-tests/`. They calculate the numbers a second time. Then look at the page that you changed.
