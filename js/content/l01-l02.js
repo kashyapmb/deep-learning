@@ -4,6 +4,8 @@ DL.lesson({
   slides: 'DEL-01-Intro, pages 36–80, and the lecture notes (logic gates)',
   body: String.raw`
 <h2>AI, machine learning, deep learning</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/what-is-deep-learning.jpg" src="videos/what-is-deep-learning.mp4" aria-label="Video lesson: what is deep learning"></video><figcaption>Video lesson, 11 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>Three reasons, with one example each:</p><ol><li><b>Data:</b> there are big labelled collections, for example ImageNet with millions of images.</li><li><b>Hardware:</b> GPUs do thousands of small multiplications at the same time, which is what a network needs.</li><li><b>Algorithms:</b> deep networks became trainable, for example with ReLU or better starting weights.</li></ol></details>
 <p>These three words are like boxes inside each other.</p>
 <ul>
 <li><b>Artificial intelligence (AI)</b> is the biggest box. It means any method that makes a machine act in a smart, human-like way.</li>
