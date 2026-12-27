@@ -143,6 +143,8 @@ $$H = \begin{pmatrix}2&2x_2\\2x_2&2+2x_1\end{pmatrix},\quad H(0,0) = \begin{pmat
 <p>Walk away from the critical point along one axis at a time. If $f$ gets larger in one direction and smaller in another, the point is no minimum and no maximum.</p>
 <p>Example: $f(x_1,x_2) = 3x_1^2-5x_2^4$ at $(0,0)$, where $f = 0$. Along $x_1$: $f(t,0) = 3t^2 > 0$. Along $x_2$: $f(0,t) = -5t^4 < 0$. So it is a saddle point ✓</p>
 <h2>Convex functions: only one valley</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/convex-functions.jpg" src="videos/convex-functions.mp4" aria-label="Video lesson: convex functions"></video><figcaption>Video lesson, 15 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>1. $f(x)=x^3$ is not convex.</b> Take $x_1=-2$, $x_2=0$, $\lambda=0.5$. The point between them is $m=0.5\cdot(-2)+0.5\cdot 0=-1$. Graph: $f(-1)=-1$. Line: $0.5\cdot(-8)+0.5\cdot 0=-4$. Convex would need $-1\le -4$. That is false, so $x^3$ is not convex.</p><p><b>2. $f(x)=x^4+e^{2x-1}$ is convex.</b> $x^4$ is convex because its second derivative is $12x^2\ge 0$. $e^{2x-1}$ is convex because $e^x$ is convex and $2x-1$ is affine (rule 3). The sum of two convex functions is convex (rule 2).</p></details>
 <p>A function is <b>convex</b> if the straight line between any two points of its graph never lies below the graph:</p>
 $$f(\lambda x_1 + (1-\lambda)x_2) \le \lambda f(x_1) + (1-\lambda) f(x_2), \quad \lambda\in[0,1]$$
 <p><b>Strictly convex</b> means: for $x_1 \ne x_2$ and $\lambda\in(0,1)$ there is a real "$<$" and never "$=$". $f$ is (strictly) <b>concave</b> if $-f$ is (strictly) convex.</p>
