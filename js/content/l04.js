@@ -86,6 +86,8 @@ $$L(\theta) = -\frac1m\sum_{i=1}^m\Big[y^{(i)}\log\hat y^{(i)} + (1-y^{(i)})\log
 $$L(\theta) = -\frac1m\Big[y^T\log\hat y + (1-y)^T\log(1-\hat y)\Big]$$
 <p>The sigmoid and the logarithm work on every number of the vector separately (<b>elementwise</b>). The row $y^T$ times the column $\log\hat y$ replaces the sum.</p>
 <h3>Why not simply use the accuracy as loss?</h3>
+<figure class="lesson-video"><video controls preload="none" poster="videos/logistic-regression-training.jpg" src="videos/logistic-regression-training.mp4" aria-label="Video lesson: training logistic regression"></video><figcaption>Video lesson, 17 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>$x=(1,3)^T$, $w=(0,0)^T$, $b=0$, $y=0$, $\alpha=0.1$.</p><p>$z=0$, $\hat y=\sigma(0)=0.5$, error $\hat y-y=0.5$.</p><p>Gradients: $\frac{\partial L}{\partial w}=(\hat y-y)\,x=(0.5,\;1.5)^T$ and $\frac{\partial L}{\partial b}=0.5$.</p><p>Update: $w=(0,0)^T-0.1\,(0.5,\;1.5)^T=(-0.05,\;-0.15)^T$ and $b=0-0.1\cdot0.5=-0.05$.</p></details>
 <p>Because the accuracy sees only right or wrong. It does not see <b>how sure</b> the model is. And it moves in jumps, so its slope is 0 almost everywhere and gradient descent has nothing to follow.</p>
 <div class="box"><b>Worked example: two models, same accuracy</b>
 <div class="table"><table><tr><th>Truth</th><th>Model A says</th><th></th><th>Model B says</th><th></th></tr>
