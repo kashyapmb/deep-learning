@@ -204,6 +204,8 @@ DL.lesson({
 <p>It works, but 100 classes need 100 models. <b>Softmax regression</b> (also called <b>multinomial logistic regression</b>) needs only one model. It gives the probabilities of all classes at once: a vector with $P(y = j\mid x;\theta)$ for every class $j$. Read it as "the probability of class $j$ if we see the input $x$ and have the weights $\theta$".</p>
 
 <h2>Softmax: scores become probabilities</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/softmax.jpg" src="videos/softmax.mp4" aria-label="Video lesson: softmax and one-hot labels"></video><figcaption>Video lesson, 16 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>Scores $z=(3,1,1)$. The maximum is $3$. Subtract it: $(0,-2,-2)$.</p><p>$e^0=1$, $e^{-2}\approx0.1353$, sum $\approx1.2707$.</p><p>$\hat y\approx(0.787,\;0.107,\;0.107)$. The rounded numbers add up to $1.001$, the exact ones to $1$.</p><p>Class 1 wins. Its one-hot label is $(1,0,0)$.</p></details>
 <p>The model first calculates one score (<b>logit</b>) for each class, $z = W^Tx + b$. The scores can be any numbers. Softmax turns them into probabilities:</p>
 $$\hat y_j = \text{softmax}(z)_j = \frac{e^{z_j}}{\sum_{k} e^{z_k}}$$
 <ul><li>$e^{z}$ makes every score positive.</li><li>Dividing by the sum makes the total exactly 1.</li></ul>
