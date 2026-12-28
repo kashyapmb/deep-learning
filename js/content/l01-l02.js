@@ -328,6 +328,8 @@ $$\text{min-max: } x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}} \qquad \text{z-
 <p>A <b>parametric</b> model has a fixed number of parameters, no matter how much data you have: linear regression, logistic regression, discriminant analysis, neural networks. You choose the <b>form</b> of the function before the training, for example a straight line. The training only finds the numbers. A <b>non-parametric</b> model has no fixed form. It learns the form from the data and can grow with the data: k-NN, decision trees.</p>
 
 <h2>How good is my classifier?</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/metrics.jpg" src="videos/metrics.mp4" aria-label="Video lesson: confusion matrix, precision, recall and more"></video><figcaption>Video lesson, 19 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>For dog: $TP=30$, $FN=10$, $FP=9$, $TN=51$ (together all $100$ pictures).</p><p>$FPR=\frac{FP}{FP+TN}=\frac{9}{9+51}=\frac{9}{60}=0.15$.</p></details>
 <p>Compare the prediction with the truth. For two classes there are four cases:</p>
 <ul>
 <li><b>TP</b> (true positive): the model says yes, and it is yes.</li>
