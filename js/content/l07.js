@@ -3,6 +3,8 @@ DL.lesson({
   slides: 'DEL-07-1-Initialize-Normalize-Regularize, pages 3–24',
   body: String.raw`
 <h2>Where should the weights start?</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/weight-initialisation.jpg" src="videos/weight-initialisation.mp4" aria-label="Video lesson: weight initialisation, vanishing and exploding gradients"></video><figcaption>Video lesson, 14 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>(a)</b> The largest slope of sigmoid is $0.25$. Four layers: $0.25^4\approx0.0039$.</p><p><b>(b)</b> $0.42^5\approx0.0131$.</p><p><b>(c)</b> All $100$ neurons get the same input with the same weights, so they have the same output. Their output weights are equal too, so they get the same gradients. After every update they are still equal. This is the symmetry problem: $100$ equal neurons can only do the work of one. Random start weights break the symmetry.</p></details>
 <p>Gradient descent needs a starting point. In deep networks a bad start can make training impossible. A good start should do three things:</p>
 <ol><li>avoid <b>symmetry</b>: neurons of one layer must not be copies of each other,</li><li>avoid values that <b>vanish or explode</b> on the way forward,</li><li>avoid gradients that <b>vanish or explode</b> on the way back.</li></ol>
 <h3>Bad idea: all weights equal</h3>
