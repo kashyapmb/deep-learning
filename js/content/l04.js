@@ -240,6 +240,8 @@ $$\text{cat} = \begin{pmatrix}1\\0\\0\end{pmatrix}\quad \text{dog} = \begin{pmat
 <p>Why not just use 1, 2, 3? Because then the model would think that "bird" is three times "cat", or that "dog" lies between them. That makes no sense.</p>
 
 <h2>Cross-entropy loss</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/cross-entropy.jpg" src="videos/cross-entropy.mp4" aria-label="Video lesson: cross-entropy and its gradient"></video><figcaption>Video lesson, 17 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>$\hat y=(0.7,\;0.2,\;0.1)^T$, true class 2, so $y=(0,1,0)^T$, and $x=(1,3)^T$.</p><p>Loss: $L=-\ln(0.2)\approx1.609$.</p><p>Gradient of the scores: $\frac{\partial L}{\partial z}=\hat y-y=(0.7,\;-0.8,\;0.1)^T$.</p><p>Gradient of $W$ (with $z=W^Tx+b$, one row per input):</p>$$\frac{\partial L}{\partial W}=x\,(\hat y-y)^T=\begin{pmatrix}0.7&-0.8&0.1\\2.1&-2.4&0.3\end{pmatrix}$$</details>
 $$L = -\frac1m\sum_{i=1}^m\sum_{j=1}^q y_j^{(i)}\,\log\hat y_j^{(i)}$$
 <p>All $y_j$ are 0 except for the true class. So for one sample it is simply <b>minus the log of the probability of the true class</b>.</p>
 <div class="box"><b>Worked example, continued</b><p>The truth is "dog", so $L = -\ln 0.665 = 0.408$. If the truth was "bird": $L = -\ln 0.090 = 2.408$, much higher.</p></div>
