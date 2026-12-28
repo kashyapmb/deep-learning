@@ -28,6 +28,8 @@ $$W_2^T(W_1^Tx + b_1) + b_2 = \underbrace{(W_2^TW_1^T)}_{\text{new matrix}}x + \
 <figure class="widget" data-widget="playground"></figure>
 
 <h2>Activation functions</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/activations.jpg" src="videos/activations.mp4" aria-label="Video lesson: activation functions, output layers and loss functions"></video><figcaption>Video lesson, 19 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>(a)</b> $z=-1$:</p><p>Sigmoid: value $\frac{1}{1+e^{1}}\approx0.269$, slope $0.269\cdot(1-0.269)\approx0.197$.</p><p>ReLU: value $0$, slope $0$.</p><p>Leaky ReLU with $\alpha=0.1$: value $0.1\cdot(-1)=-0.1$, slope $0.1$.</p><p><b>(b)</b></p><p>House price: no activation (identity), mean squared error.</p><p>Spam or not: sigmoid, binary cross-entropy.</p><p>One of 10 digits: softmax with 10 neurons, cross-entropy.</p><p>Several tags for a photo: one sigmoid for each tag, binary cross-entropy for each tag.</p></details>
 <p>The activation function decides how strongly a neuron "fires" for its weighted sum $z$. Usually all neurons of one layer use the same function. Hidden layers and the output layer may use different ones.</p>
 <figure class="widget" data-widget="activations"></figure>
 <div class="table"><table>
