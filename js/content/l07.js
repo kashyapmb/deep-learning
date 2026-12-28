@@ -183,6 +183,8 @@ DL.lesson({
 <p>The loss itself is hard to interpret: is 0.37 good or bad? So also look at a number that people understand, such as accuracy or F1. The goal has two parts: the training result is <b>good</b>, and the gap to the validation result is <b>small</b>.</p>
 
 <h2>L2 regularisation (weight decay)</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/l2-regularisation.jpg" src="videos/l2-regularisation.mp4" aria-label="Video lesson: overfitting and L2 regularisation"></video><figcaption>Video lesson, 13 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>Without L2:</b> $w=3-0.1\cdot0.2=2.98$.</p><p><b>With L2:</b> $1-\frac{\alpha\lambda}{m}=1-\frac{0.1\cdot10}{200}=0.995$, so $w=0.995\cdot3-0.1\cdot0.2=2.985-0.02=2.965$.</p><p><b>Frobenius norm:</b> $\sqrt{2^2+(-1)^2+4^2+2^2}=\sqrt{4+1+16+4}=\sqrt{25}=5$.</p></details>
 <p>We add a penalty for large weights to the loss:</p>
 $$L_{new} = L + \frac{\lambda}{2m}\|w\|_2^2 \qquad\text{with}\qquad \|w\|_2^2 = \sum_i w_i^2 = w^Tw$$
 <p>Now the model must balance two wishes: fit the data <b>and</b> keep the weights small. $\lambda \ge 0$ is a hyperparameter. It decides how strong the penalty is. The bias is usually not included.</p>
