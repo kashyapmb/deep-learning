@@ -50,6 +50,8 @@ $$L(\theta) = \frac1m\sum_{i=1}^m L^{(i)}(\theta), \qquad \text{for example } L^
 </ul>
 <p>Near the minimum the noise is a problem: SGD keeps jumping around. So the learning rate is usually <b>reduced during training</b>.</p>
 <h3>The mini-batch algorithm</h3>
+<figure class="lesson-video"><video controls preload="none" poster="videos/mini-batch.jpg" src="videos/mini-batch.mp4" aria-label="Video lesson: the mini-batch algorithm, matrix form and code"></video><figcaption>Video lesson, 13 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>1.</b> With $\theta=(0,0)^T$: $X\theta-y=\begin{pmatrix}0-2\\0-4\end{pmatrix}=\begin{pmatrix}-2\\-4\end{pmatrix}$.</p><p>Gradient: $\frac1m X^T(X\theta-y)=\frac12\begin{pmatrix}1&1\\1&3\end{pmatrix}\begin{pmatrix}-2\\-4\end{pmatrix}=\frac12\begin{pmatrix}-6\\-14\end{pmatrix}=\begin{pmatrix}-3\\-7\end{pmatrix}$.</p><p>Update: $\theta=\begin{pmatrix}0\\0\end{pmatrix}-0.1\begin{pmatrix}-3\\-7\end{pmatrix}=\begin{pmatrix}0.3\\0.7\end{pmatrix}$.</p><p><b>2.</b> $\frac{600}{128}\approx4.69$, round up: $5$ updates per epoch.</p><p>Last batch: $600-4\cdot128=88$ samples. Its gradient is divided by $88$, not by $128$.</p></details>
 <ol><li>Shuffle the data.</li><li>Cut it into batches of size $b$. They are <b>disjoint</b>: every sample is in exactly one batch.</li><li>For each batch: calculate the gradient and update the weights.</li><li>That was one epoch. Shuffle again and repeat.</li></ol>
 <pre><code>import numpy as np
 
