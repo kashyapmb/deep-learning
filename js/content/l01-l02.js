@@ -427,6 +427,8 @@ $$\text{MSE} = \frac1m\sum_i(\hat y^{(i)}-y^{(i)})^2 \qquad \text{MAE} = \frac1m
 </table></div>
 <p>If you need validation data in the first case, take a small part of the training folds.</p>
 <h2>The curse of dimensionality</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/pca.jpg" src="videos/pca.mp4" aria-label="Video lesson: the curse of dimensionality and PCA"></video><figcaption>Video lesson, 15 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>$\det\begin{pmatrix}4-\lambda&2\\2&4-\lambda\end{pmatrix}=(4-\lambda)^2-4=0$, so $4-\lambda=\pm2$: $\lambda_1=6$, $\lambda_2=2$.</p><p>Share of the first direction: $\frac{6}{6+2}=75\,\%$.</p><p>Unit eigenvector for $\lambda_1$: $e=\frac{1}{\sqrt2}(1,1)^T$. Projection of $(3,3)$: $\frac{3+3}{\sqrt2}=\frac{6}{\sqrt2}\approx4.24$.</p></details>
 <p>With more features, the space grows extremely fast and your data gets lost in it. Suppose you want to cover 20% of the space:</p>
 <ul><li>1 feature: you need 20% of its range.</li><li>2 features: $0.2^{1/2} \approx 45\%$ of each range.</li><li>3 features: $0.2^{1/3} \approx 58\%$ of each range.</li></ul>
 <p>In very high dimensions all points are almost equally far from each other, so distances (as in k-NN) lose their meaning. For random data, with $d$ features:</p>
