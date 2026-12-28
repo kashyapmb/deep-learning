@@ -83,6 +83,8 @@ $$W_2^T(W_1^Tx + b_1) + b_2 = \underbrace{(W_2^TW_1^T)}_{\text{new matrix}}x + \
 <figure class="widget" data-widget="losses" data-start="reg"></figure>
 
 <h2>Forward propagation: from input to answer</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/forward-propagation.jpg" src="videos/forward-propagation.mp4" aria-label="Video lesson: forward propagation and counting parameters"></video><figcaption>Video lesson, 14 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>Hidden layer: $z_1=1\cdot2+0.5\cdot1+0=2.5$ and $z_2=-1\cdot2+1\cdot1+0=-1$.</p><p>ReLU: $h=(2.5,\;0)^T$. The negative value becomes $0$.</p><p>Output: $\hat y=0.5\cdot2.5+1\cdot0+0=1.25$.</p><p>Parameters: hidden layer $2\cdot2+2=6$, output layer $2\cdot1+1=3$, together $9$.</p></details>
 <p><b>Forward propagation</b> means: calculate and store all values of the network in order, from the input layer to the output layer. We store them because backpropagation needs them later. In every layer $l$ do two things: a weighted sum, then the activation.</p>
 $$z^{(l)} = W^{(l)T}h^{(l-1)} + b^{(l)}, \qquad h^{(l)} = f(z^{(l)}), \qquad h^{(0)} = x$$
 <h3>How to read the name of a weight</h3>
