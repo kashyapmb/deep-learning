@@ -27,12 +27,12 @@
     /* A short formula must not be split at the end of a line */
     node.querySelectorAll('p .katex-html, li .katex-html').forEach((k) => { if (k.textContent.length < 20) k.classList.add('short'); });
   };
-  const mountWidgets = (root) => root.querySelectorAll('[data-widget]').forEach((node) => {
+  const mountWidgets = DL.mountWidgets = (root) => root.querySelectorAll('[data-widget]').forEach((node) => {
     const build = DL.widgets[node.dataset.widget];
     if (build) build(node, { ...node.dataset }); else node.textContent = 'This animation could not be loaded.';
   });
 
-  const TOOLS = [['#/train', 'Calculate'], ['#/cards', 'Cards'], ['#/review', 'Quiz mix'], ['#/exam', 'Mock exams'], ['#/formulas', 'Formulas'], ['#/words', 'Words']];
+  const TOOLS = [['#/videos', 'Videos'], ['#/train', 'Calculate'], ['#/cards', 'Cards'], ['#/review', 'Quiz mix'], ['#/exam', 'Mock exams'], ['#/formulas', 'Formulas'], ['#/words', 'Words']];
   const inside = (href) => (location.hash + '/').startsWith(href + '/');
   const link = (href, ...kids) => h('a', { href, 'aria-current': inside(href) ? 'page' : null }, ...kids);
   const back = () => h('section', { class: 'back' }, h('ul', {}, h('li', {}, h('a', { href: '#/' }, h('span', {}, icon('prev')), 'All lectures'))));
@@ -63,6 +63,7 @@
     const [page, id] = parts(), lesson = W.lesson(id), exam = DL.exams.find((x) => x.id === id), skill = DL.skills.find((s) => s.id === id);
     if (page === 'l' && lesson) return [lesson.title, () => P.lesson(lesson)];
     if (page === 'train') return skill ? [skill.name, () => P.task(skill)] : id === 'mix' ? ['Mixed tasks', () => P.task(null)] : ['Calculate', P.train];
+    if (page === 'videos') return ['Videos', P.videos];
     if (page === 'cards') return ['Cards', P.cards];
     if (page === 'review') return ['Quiz mix', DL.quiz.review];
     if (page === 'exam') return exam ? [`Mock exam ${exam.id}`, () => P.exam(exam)] : ['Mock exams', P.exams];
@@ -71,8 +72,8 @@
     return ['', P.home];
   };
   /* The same page with another place: only scroll. For example #/l/05 and #/l/05/practice */
-  const pageKey = () => { const [page = '', id = ''] = parts(); return page === 'formulas' || (page === 'train' && id.startsWith('area-')) ? page : `${page}/${id}`; };
-  const place = () => { const [page, id, spot] = parts(); return page === 'formulas' || (page === 'train' && (id || '').startsWith('area-')) ? id : spot; };
+  const pageKey = () => { const [page = '', id = ''] = parts(); return page === 'formulas' || page === 'videos' || (page === 'train' && id.startsWith('area-')) ? page : `${page}/${id}`; };
+  const place = () => { const [page, id, spot] = parts(); return page === 'formulas' || page === 'videos' || (page === 'train' && (id || '').startsWith('area-')) ? id : spot; };
   let drawn = null;
   const toPlace = () => {
     const target = place() && $(place());

@@ -18,6 +18,7 @@ Upload only this folder. The course PDFs and exercises are for private use and m
 ## Change it
 - Lectures, exams, formulas and words: `js/content/`. In every quiz question, the first option is the correct one. The page shuffles them.
 - Calculations and cards: `js/train/`
+- Page with all videos: `js/videos.js` reads them from the lecture texts, so a new video appears there by itself
 - Pages: `js/pages/`. The list of addresses is in `js/app.js`
 - Animations: `js/widgets/`
 - Video lessons: `videos/`, shown with `<figure class="lesson-video">` in the lecture text

@@ -4,6 +4,8 @@ DL.lesson({
   body: String.raw`
 <p>This is the most important lecture of the course. If you understand this page, the rest becomes much easier.</p>
 <h2>Why do we need hidden layers?</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/hidden-layers.jpg" src="videos/hidden-layers.mp4" aria-label="Video lesson: hidden layers and why we need activation functions"></video><figcaption>Video lesson, 13 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>One layer.</b> Weights: $W^{(2)T}W^{(1)T}=\begin{pmatrix}1&3\end{pmatrix}\begin{pmatrix}2&1\\0&-1\end{pmatrix}=\begin{pmatrix}2&-2\end{pmatrix}$.</p><p>Bias: $W^{(2)T}b^{(1)}+b^{(2)}=(1\cdot1+3\cdot2)-1=6$. So $\hat y=2x_1-2x_2+6$.</p><p><b>Check with $x=(1,1)^T$.</b> Old network: $z=\begin{pmatrix}2+1+1\\0-1+2\end{pmatrix}=\begin{pmatrix}4\\1\end{pmatrix}$ and $\hat y=1\cdot4+3\cdot1-1=6$. New layer: $2-2+6=6$. The same.</p></details>
 <p>Softmax regression can only draw straight borders. But many problems are not straight, for example a ring of points around a group in the middle. The idea: put more layers between input and output. They are called <b>hidden layers</b>. A network with more than one hidden layer is called <b>deep</b>.</p>
 <p>In a <b>multi-layer perceptron (MLP)</b>, every neuron is connected with all neurons of the layer before (<b>fully connected</b>). The input must be a flat list of numbers. An image of $28\times28$ pixels is first <b>flattened</b> into $784$ numbers, row after row.</p>
 <div class="table"><table>

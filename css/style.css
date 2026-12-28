@@ -199,3 +199,10 @@ details > div { padding-bottom: .5rem; }
 .lesson-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); }
 .lesson-video figcaption { margin-top: .5rem; color: var(--soft); font-size: .97rem; line-height: 1.5; }
 @media print { .lesson-video { display: none; } }
+
+/* Page with all videos */
+.video-entry { margin: 0 0 3rem; }
+.video-entry > h3 { margin-top: 1.5rem; }
+.video-entry > details:last-of-type { border-bottom: 1px solid var(--grid); }
+.video-text h4 { margin: 2rem 0 .6rem; font-size: 1.15rem; line-height: 1.35; }
+.video-more { margin: .9rem 0 0; }

@@ -5,7 +5,7 @@
   const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&nbsp;': ' ' };
   S.plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, (e) => ENTITIES[e] || ' ').replace(/\s+/g, ' ').trim();
   /* Text for the eye: formulas inside a title are left as readable words */
-  const title = (html) => S.plain(html).replace(/\$([^$]*)\$/g, (_, t) => t.replace(/\\[a-z]+|[{}^_\\]/gi, ' ').replace(/\s+/g, ' ').trim());
+  const title = S.title = (html) => S.plain(html).replace(/\$([^$]*)\$/g, (_, t) => t.replace(/\\[a-z]+|[{}^_\\]/gi, ' ').replace(/\s+/g, ' ').trim());
 
   /* The id of a section, made from its heading. The lesson page and the search use the same one. */
   S.headId = (html) => 's-' + S.slug(html.replace(/<[^>]+>/g, '').replace(/&\w+;/g, ' '));
@@ -13,6 +13,7 @@
   let index = null;
   S.index = () => (index ??= [
     ...DL.lessons.map((l) => ({ kind: 'Lecture', href: '#/l/' + l.id, name: l.title, more: `${l.id}. ${l.what}` })),
+    ...DL.videos().map((v) => ({ kind: 'Video', href: '#/videos/v-' + v.name, name: S.title(v.title), more: `Lecture ${v.lesson.id}: ${v.about}` })),
     ...DL.skills.map((s) => ({ kind: 'Calculate', href: '#/train/' + s.id, name: s.name, more: `Lecture ${s.lesson}` })),
     ...DL.lessons.flatMap((l) => [...l.body.matchAll(/<h2>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2>|$)/g)].flatMap(([, head, text]) => {
       const name = title(head), href = `#/l/${l.id}/${S.headId(head)}`;
