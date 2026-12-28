@@ -37,6 +37,8 @@ $$\frac{\partial L}{\partial w_{j1}^{(1)}} = \frac{\partial L}{\partial\hat y}\,
 </table></div>
 
 <h2>Xavier and He initialisation</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/xavier-he-initialisation.jpg" src="videos/xavier-he-initialisation.mp4" aria-label="Video lesson: Xavier and He initialisation with the derivation"></video><figcaption>Video lesson, 13 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>tanh</b> (Xavier, $200+50=250$): $\sigma=\sqrt{\frac{2}{250}}\approx0.0894$ and $r=\sqrt{\frac{6}{250}}\approx0.155$.</p><p><b>Sigmoid</b> (4 times Xavier): $\sigma=4\sqrt{\frac{2}{250}}\approx0.358$.</p><p><b>ReLU</b> (He, only the $200$ inputs): $\sigma=\sqrt{\frac{2}{200}}=0.1$ and $r=\sqrt{\frac{6}{200}}\approx0.173$.</p></details>
 <p>The goal: the signal should have <b>the same variance in every layer</b>, in the forward and in the backward direction. $n_{l-1}$ is the number of inputs of the layer and $n_l$ is the number of its neurons.</p>
 <p>Xavier makes these assumptions: the inputs are independent and standardised (mean 0, variance 1), the weights are independent with mean 0, the biases are 0, and the activation is tanh.</p>
 <ul><li>Forward needs $n_{l-1}\cdot\text{Var}(W) = 1$.</li><li>Backward needs $n_l\cdot\text{Var}(W) = 1$.</li></ul>
