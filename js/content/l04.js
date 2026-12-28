@@ -13,6 +13,8 @@ DL.lesson({
 <div class="box easy"><b>In plain words</b><p>Training means: turn the knobs $\theta$ until the loss is as small as possible.</p></div>
 
 <h2>Linear regression: predict a number</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/linear-regression.jpg" src="videos/linear-regression.mp4" aria-label="Video lesson: linear regression and the normal equations"></video><figcaption>Video lesson, 16 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>Points $(0,1)$, $(1,3)$, $(2,4)$. The first column of $X$ is all ones (for $\theta_0$):</p>$$X=\begin{pmatrix}1&0\\1&1\\1&2\end{pmatrix},\quad X^TX=\begin{pmatrix}3&3\\3&5\end{pmatrix},\quad X^Ty=\begin{pmatrix}8\\11\end{pmatrix}$$<p>Equations: $3\theta_0+3\theta_1=8$ and $3\theta_0+5\theta_1=11$. Subtract: $2\theta_1=3$, so $\theta_1=1.5$ and $\theta_0=\frac{8-4.5}{3}=\frac76\approx1.17$.</p><p>Prediction at $x=4$: $\hat y=\frac76+1.5\cdot4=\frac{43}{6}\approx7.17$.</p></details>
 $$\hat y = \theta_0 + \theta_1x_1 + \dots + \theta_px_p = \theta^Tx \quad (\text{with } x_0 = 1)$$
 <p>Example: rent = 150 + 10 · size. Here $\theta_0 = 150$ € is the start value and $\theta_1 = 10$ € is the price per m². We add $x_0 = 1$ so that $\theta_0$ fits into the same formula.</p>
 <p>The loss is the average squared error (with an extra ½, which makes the derivative nicer). The slides call it the <b>least squares error functional</b>. "Functional" is only another word for the loss function here:</p>
