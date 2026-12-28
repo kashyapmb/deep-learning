@@ -379,6 +379,8 @@ $$\text{MSE} = \frac1m\sum_i(\hat y^{(i)}-y^{(i)})^2 \qquad \text{MAE} = \frac1m
 <div class="box"><b>Worked example</b><p>Truth 3, 5, 8. Predictions 4, 5, 6. The errors are 1, 0, −2.</p><p>MSE $= \frac{1+0+4}{3} = 1.67$ and MAE $= \frac{1+0+2}{3} = 1$. MSE punishes the large error more. MAE has the same unit as the data, so it is easier to explain.</p></div>
 
 <h2>Underfitting and overfitting</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/overfitting.jpg" src="videos/overfitting.mp4" aria-label="Video lesson: underfitting, overfitting and cross-validation"></video><figcaption>Video lesson, 15 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>Without the test data: $1000-200=800$ samples. One fold: $\frac{800}{10}=80$ samples. Each training uses the other $9$ folds: $9\cdot80=720$ samples.</p><p>Trainings: $3\cdot10=30$ for the three settings, plus one final training on all $800$: $31$.</p></details>
 <ul>
 <li><b>High bias = underfitting.</b> The model is too simple. It is bad on training data and on test data.</li>
 <li><b>High variance = overfitting.</b> The model is too complex. It learns the noise by heart. It is great on training data and bad on new data.</li>
