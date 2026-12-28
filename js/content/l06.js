@@ -98,6 +98,8 @@ for epoch = 1, 2, ..., E:
 <p>With <code>batch_size=1</code> this is SGD. With <code>batch_size=len(X)</code> it is batch gradient descent. Note <code>/ len(A)</code> and not <code>/ batch_size</code>: the last batch may be smaller.</p>
 
 <h2>Momentum: a ball with memory</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/momentum.jpg" src="videos/momentum.mp4" aria-label="Video lesson: gradient descent with momentum"></video><figcaption>Video lesson, 15 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>With momentum</b> (as in the slides: $z_k=\beta z_{k-1}-\alpha\nabla f(x_{k-1})$, $x_k=x_{k-1}+z_k$):</p><p>Step 1: gradient $3\cdot2=6$, $z_1=0.5\cdot0-0.1\cdot6=-0.6$, $x_1=2-0.6=1.4$.</p><p>Step 2: gradient $3\cdot1.4=4.2$, $z_2=0.5\cdot(-0.6)-0.1\cdot4.2=-0.3-0.42=-0.72$, $x_2=1.4-0.72=0.68$.</p><p><b>Without momentum:</b> $x_1=2-0.1\cdot6=1.4$ and $x_2=1.4-0.1\cdot4.2=0.98$. With momentum we are closer to the minimum $0$.</p><p><b>Weight of the gradient from 3 steps ago:</b> $\beta^3=0.5^3=0.125$.</p></details>
 <p>Normal gradient descent only looks at the gradient of this moment. In a flat place the steps become tiny, and in a local minimum it stops. <b>Momentum</b> gives the method a memory: it also uses the earlier updates. It has three goals: <b>converge faster, less noise, and get out of local minima</b> more easily. You can combine it with mini-batches.</p>
 $$z_k = \beta z_{k-1} - \alpha\nabla f(x_{k-1}), \qquad x_k = x_{k-1} + z_k$$
 <p>Read it like this: first calculate the new speed $z_k$, then move by this speed. The update $z_k$ keeps a part $\beta$ (between 0 and 1, often 0.9) of the last update. With $\beta = 0$ it is normal gradient descent.</p>
@@ -119,6 +121,8 @@ $$z_k = -\alpha\left(g_k + \beta g_{k-1} + \beta^2g_{k-2} + \beta^3g_{k-3} + \do
 <details><summary>Not on the slides: what is Adam?</summary><p>You will see <code>torch.optim.Adam</code> in many programs. It uses momentum and also gives every weight its own step size: weights with large gradients get smaller steps. You do not need the formula for this course.</p></details>
 
 <h2>Reading the training curves</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/training-curves.jpg" src="videos/training-curves.mp4" aria-label="Video lesson: how to read training and validation loss"></video><figcaption>Video lesson, 5 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>Problem:</b> overfitting. The training loss still falls, but the validation loss rises.</p><p>The validation loss falls until epoch $30$ ($0.48$). At epoch $40$ it is higher ($0.60$). There you see the problem.</p><p><b>Weights to keep:</b> the weights of epoch $30$, because the validation loss is lowest there.</p></details>
 <p>Plot the loss for each epoch, once for the training data and once for the validation data:</p>
 <ul>
 <li><b>Both fall:</b> continue training. This is also true if there is a gap between the two curves, as long as the validation loss is still falling.</li>
