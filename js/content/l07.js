@@ -209,6 +209,8 @@ $$L_{new} = L + \frac{\lambda}{2m}\sum_{l=1}^L\|W^{(l)}\|_F^2 \qquad\text{with}\
 <p>$\|W\|_F$ is the <b>Frobenius norm</b>. It is the normal length of a vector, but for all numbers of a matrix. Example: $W = \begin{pmatrix}1&2\\-2&0\end{pmatrix}$ gives $\|W\|_F = \sqrt{1+4+4+0} = 3$.</p>
 
 <h2>L1 or L2?</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/l1-regularisation.jpg" src="videos/l1-regularisation.mp4" aria-label="Video lesson: L1 and L2 regularisation compared"></video><figcaption>Video lesson, 12 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>L2</b> multiplies by $1-0.1=0.9$: $1\to0.9$, $-0.5\to-0.45$, $0.06\to0.054$.</p><p><b>L1</b> moves every weight by $0.1$ towards $0$, but not past $0$: $1\to0.9$, $-0.5\to-0.4$, $0.06\to0$.</p><p>With L1 the third weight is exactly $0$. Its input is no longer used.</p></details>
 <p><b>L1 regularisation</b> uses the absolute values instead of the squares:</p>
 $$L_{new} = L + \frac{\lambda}{m}\|w\|_1 = L + \frac{\lambda}{m}\sum_i|w_i|$$
 <p>Watch the factor in front. The lecture notes also write the penalties in a short form: $\lambda\sum_i|w_i|$ for L1 and $\lambda\sum_iw_i^2$ for L2. Then the gradients are $\lambda\cdot\text{sign}(w)$ and $2\lambda w$. Always take the derivative of the loss that stands in <b>your</b> task.</p>
