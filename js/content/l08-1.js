@@ -107,6 +107,8 @@ $$\underbrace{\begin{pmatrix}1&2&0\\0&1&1\\2&0&1\end{pmatrix}*\begin{pmatrix}1&0
 <div class="box trap"><b>Common mistake</b><p>Forgetting $c_{in}$. A "$3\times3$ filter" on a 32-channel input really has $3\times3\times32 = 288$ weights.</p></div>
 
 <h2>Why CNNs work so well</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/why-cnns-work.jpg" src="videos/why-cnns-work.mp4" aria-label="Video lesson: why CNNs work, the receptive field and pooling"></video><figcaption>Video lesson, 11 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>1.</b> Max pooling: $\begin{pmatrix}6&7\\3&8\end{pmatrix}$.</p><p>Average pooling: $\frac{2+0+4+6}{4}=3$, $\frac{1+3+5+7}{4}=4$, $\frac{1+1+3+3}{4}=2$, $\frac{0+8+2+2}{4}=3$, so $\begin{pmatrix}3&4\\2&3\end{pmatrix}$.</p><p><b>2.</b> First layer $3$, then $+2$ for each further layer: $3\to5\to7\to9$. One number of the last layer sees $9\times9$ pixels.</p></details>
 <div class="table"><table>
 <tr><th></th><th>Fully connected layer (MLP)</th><th>Convolution layer (CNN)</th></tr>
 <tr><td>Input</td><td>flat vector, neighbours are lost</td><td>keeps the 2D or 3D form of the image</td></tr>
