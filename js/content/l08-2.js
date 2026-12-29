@@ -174,6 +174,8 @@ $$W_{xh} = \begin{pmatrix}0.5&1&-1\\-0.5&0.5&1\end{pmatrix},\qquad W_{hy} = \beg
 <p>To <b>write</b> new text after training, give it a first letter, choose the next letter from the probabilities, and use this letter as the next input.</p>
 
 <h2>Backpropagation through time (BPTT)</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/backpropagation-through-time.jpg" src="videos/backpropagation-through-time.mp4" aria-label="Video lesson: backpropagation through time and gradient clipping"></video><figcaption>Video lesson, 15 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>1. Forward:</b> $h_1=\tanh(0.5)\approx0.462$, $h_2=\tanh(0.462+0.5)\approx0.745$.</p><p>Slopes: $1-h_1^2\approx0.786$ and $1-h_2^2\approx0.445$. Error: $h_2-1\approx-0.255$.</p><p><b>Gradient of $w_{xh}$:</b> direct $-0.255\cdot0.445\cdot1\approx-0.113$. One step back $-0.113\cdot1\cdot0.786\cdot1\approx-0.089$. Together $\approx-0.202$.</p><p><b>Gradient of $w_{hh}$:</b> direct $-0.113\cdot h_1\approx-0.113\cdot0.462\approx-0.052$. One step back is $0$, because $h_0=0$. Together $\approx-0.052$.</p><p><b>2. Clipping:</b> length $\sqrt{3^2+4^2}=5$, limit $2$, so the factor is $\frac25=0.4$. Clipped gradient: $0.4\cdot(3,4)=(1.2,\,1.6)$.</p></details>
 <p>To train an RNN, we "unroll" it: one copy for each time step. Then it looks like a very deep network, and normal backpropagation works. Because all copies share their weights, we <b>add the gradients of all time steps</b>.</p>
 <ol>
 <li>Forward through the whole sequence: calculate all $h_t$, all outputs $y_t$ and the losses $L_t$.</li>
