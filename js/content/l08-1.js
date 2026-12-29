@@ -22,6 +22,8 @@ DL.lesson({
 </table></div></details>
 
 <h2>How does a computer see an image?</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/images-for-computers.jpg" src="videos/images-for-computers.mp4" aria-label="Video lesson: images, colour and why a normal network is not enough"></video><figcaption>Video lesson, 11 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>(a)</b> Simple average: $\frac{30+90+150}{3}=90$. Weighted average: $0.299\cdot30+0.587\cdot90+0.114\cdot150=8.97+52.83+17.1=78.9\approx79$.</p><p><b>(b)</b> Inputs: $200\cdot200\cdot3=120\,000$. Weights: $120\,000\cdot10=1\,200\,000$. With $10$ biases: $1\,200\,010$ parameters.</p><p><b>(c)</b> One filter: $3\cdot3\cdot3=27$ weights. Ten filters: $27\cdot10+10=280$ parameters.</p></details>
 <p>An image is a table of numbers. A grey image has one number per pixel (its brightness, usually from 0 = black to 255 = white): $M\times N\times1$. A colour image has three: red, green and blue, so $M\times N\times3$.</p>
 <p>$M$ is the height and $N$ the width, both in pixels. You can write a colour pixel at the place $(x,y)$ as a small vector of three brightness values: $f(x,y) = (f_r, f_g, f_b)^T$.</p>
 <p>To get a grey value, take the average of the three colours: $f_{grey} = \frac{f_r+f_g+f_b}{3}$. This is the version of the lecture. Our eyes see green best, so programs often use a weighted average: $0.299R + 0.587G + 0.114B$.</p>
