@@ -3,6 +3,8 @@ DL.lesson({
   slides: 'DEL-08-3-Attention-Transformer, pages 3–102',
   body: String.raw`
 <h2>LSTM: a memory with gates</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/lstm-and-gru.jpg" src="videos/lstm-and-gru.mp4" aria-label="Video lesson: LSTM, GRU and their number of parameters"></video><figcaption>Video lesson, 14 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>1.</b> $f_t=\sigma(0)=0.5$, $i_t=\sigma(1)\approx0.731$, $o_t=\sigma(0)=0.5$, $\tilde C_t=\tanh(1)\approx0.762$.</p><p>$C_t=0.5\cdot2+0.731\cdot0.762\approx1+0.557=1.557$.</p><p>$h_t=0.5\cdot\tanh(1.557)\approx0.5\cdot0.915\approx0.457$.</p><p><b>2.</b> One set: $5\cdot10+10\cdot10+10=160$ parameters. LSTM: $4\cdot160=640$. GRU: $3\cdot160=480$.</p></details>
 <p>A simple RNN forgets quickly. An <b>LSTM</b> (long short-term memory) has a second line for its memory, the <b>cell state</b> $C_t$. Three gates control it. A gate is a sigmoid, so its value is between 0 (closed) and 1 (open).</p>
 <div class="table"><table>
 <tr><th>Gate</th><th>Question it answers</th></tr>
