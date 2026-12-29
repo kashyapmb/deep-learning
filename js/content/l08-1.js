@@ -153,6 +153,8 @@ $$\begin{pmatrix}1&3&2&0\\5&7&4&2\\0&2&9&1\\4&2&3&3\end{pmatrix}\;\xrightarrow{\
 <p>$N$ is the number of images in the batch, $C$ the number of channels and $G$ the number of groups. Group norm lies between the two others: with one group it is layer norm, with one channel in each group it is instance norm.</p>
 
 <h2>A complete CNN</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/a-complete-cnn.jpg" src="videos/a-complete-cnn.mp4" aria-label="Video lesson: a complete CNN, its shapes, parameters and normalisation layers"></video><figcaption>Video lesson, 12 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>1. Shapes and parameters</b></p><p>Convolution: $8\times28\times28$ (padding $1$ keeps the size), $(3\cdot3\cdot1+1)\cdot8=80$ parameters.</p><p>Batch norm: $8\times28\times28$, $2\cdot8=16$ trainable parameters. ReLU: the same shape, $0$ parameters.</p><p>Max pooling: $8\times14\times14$, $0$ parameters. Flatten: $8\cdot14\cdot14=1568$ numbers.</p><p>Linear layer: $10$ outputs, $1568\cdot10+10=15690$ parameters.</p><p>Total: $80+16+15690=15786$ parameters.</p><p><b>2. Number of means</b> for $N=4$, $C=6$, $G=2$</p><p>Batch norm: one for each channel, $6$. Layer norm: one for each image, $4$. Instance norm: $4\cdot6=24$. Group norm: $4\cdot2=8$.</p></details>
 <p>The classic order is: <b>convolution → normalisation → activation → pooling</b>, repeated several times. At the end, the values are flattened and go through fully connected layers with softmax. On the way, the images get smaller and the number of channels grows.</p>
 <pre><code>import torch
 from torch import nn
