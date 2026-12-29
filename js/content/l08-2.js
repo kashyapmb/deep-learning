@@ -16,6 +16,8 @@ DL.lesson({
 <p>Why fewer features? Less calculation, less overfitting, better training, and no curse of dimensionality. And remember <b>"garbage in, garbage out"</b>: with bad features even a good model gives bad results.</p>
 
 <h2>Autoencoder: copy through a small door</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/autoencoder.jpg" src="videos/autoencoder.mp4" aria-label="Video lesson: feature selection, feature extraction and the autoencoder"></video><figcaption>Video lesson, 11 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>Loss:</b> $x-x^\prime=(0.5,\,-0.5,\,0,\,1)$, so $L=0.25+0.25+0+1=1.5$.</p><p><b>Compression:</b> $28\cdot28=784$ numbers become $16$. The factor is $\frac{784}{16}=49$.</p><p><b>BMI:</b> feature extraction. A new feature is calculated from two old ones.</p></details>
 <p>An autoencoder tries to output its own input. That sounds useless, but there is a trick: in the middle is a very small layer, the <b>bottleneck</b>.</p>
 <ol>
 <li>The <b>encoder</b> presses the input $x$ into a short code: $z = e_\phi(x)$.</li>
