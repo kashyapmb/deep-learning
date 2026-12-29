@@ -126,6 +126,8 @@ $$\underbrace{p(z|x)}_{\text{posterior}} = \frac{\overbrace{p(x|z)}^{\text{likel
 <div class="box"><b>Worked example with small numbers</b><p>20% of all emails are spam (prior 0.2). The word "winner" is in 90% of spam emails and in 10% of normal emails. An email contains "winner". Is it spam?</p>$$p(\text{spam}|\text{winner}) = \frac{0.9\cdot0.2}{0.9\cdot0.2 + 0.1\cdot0.8} = \frac{0.18}{0.26} = 0.69$$<p>The prior 20% became the posterior 69%.</p></div>
 
 <h2>Recurrent neural networks (RNN)</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/recurrent-neural-networks.jpg" src="videos/recurrent-neural-networks.mp4" aria-label="Video lesson: recurrent neural networks, their types and one training step"></video><figcaption>Video lesson, 13 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>1.</b> $h_1=\tanh(1\cdot0+0.5\cdot1)=\tanh(0.5)\approx0.462$</p><p>$h_2=\tanh(1\cdot0.462+0.5\cdot0)=\tanh(0.462)\approx0.432$</p><p>$h_3=\tanh(1\cdot0.432+0.5\cdot2)=\tanh(1.432)\approx0.892$</p><p><b>2.</b> Many to one: many words go in, one answer comes out.</p></details>
 <p>A normal <b>feedforward</b> network has no memory: each input is new. But in language, weather or stock prices the <b>order</b> matters. "Dog bites man" is not "man bites dog".</p>
 <p>An RNN reads one element after another and keeps a <b>hidden state</b> $h_t$, its memory. The simple version from the lecture is called the <b>Elman cell</b> (1990). It has three lines:</p>
 $$h_t = \tanh(W_{hh}h_{t-1} + W_{xh}x_t + b_h)$$
