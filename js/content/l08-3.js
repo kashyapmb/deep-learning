@@ -202,6 +202,8 @@ $$P(k,2i) = \sin\left(\frac{k}{n^{2i/d}}\right) \qquad P(k,2i+1) = \cos\left(\fr
 <p>Positions can also be learned instead of calculated. With the positions, the model is no longer permutation equivariant: the same word at another place gives other queries and keys.</p>
 
 <h2>The transformer</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/transformer.jpg" src="videos/transformer.mp4" aria-label="Video lesson: the transformer, self-attention for images and the vision transformer"></video><figcaption>Video lesson, 14 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>(a)</b> $\frac{96}{8}=12$ patches in a row, so $12\cdot12=144$ words. The attention table of one head has $144^2=20\,736$ numbers.</p><p><b>(b)</b> Four convolutions with $32\cdot4=128$ weights each: $4\cdot128=512$ weights.</p><p><b>(c)</b> $Q$ comes from the decoder, $K$ and $V$ come from the output of the encoder.</p></details>
 <p>From the paper "Attention Is All You Need" (Vaswani and others, 2017). It has an encoder and a decoder, but no RNN inside. Two helpers make deep stacks possible:</p>
 <ul><li><b>Residual connection:</b> add the input of a step to its output, $y = x + f(x)$. The gradient has a direct way back (the slope of $x$ is 1), so very deep networks can learn.</li><li><b>Layer normalisation:</b> bring the numbers of each word vector to mean 0 and variance 1 (<a href="#/l/07-1">lecture 07-1</a>).</li></ul>
 <figure class="widget" data-widget="transformer"></figure>
