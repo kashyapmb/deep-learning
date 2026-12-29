@@ -103,6 +103,8 @@ $$E' = E + \Delta E$$
 <p>In "the bank of the river", the word "river" gives information to "bank". Attention calculates this $\Delta E$.</p>
 
 <h2>Query, key and value</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/self-attention.jpg" src="videos/self-attention.mp4" aria-label="Video lesson: query, key, value and self-attention with numbers"></video><figcaption>Video lesson, 16 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>$QK^T=\begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}1&1\\1&2\end{pmatrix}$</p><p>Divided by $\sqrt2$: $\approx\begin{pmatrix}0.71&0.71\\0.71&1.41\end{pmatrix}$</p><p>Softmax in each row: $\approx\begin{pmatrix}0.500&0.500\\0.330&0.670\end{pmatrix}$</p><p>Multiplied by $V$: $\approx\begin{pmatrix}1&0.500\\1&0.670\end{pmatrix}$</p></details>
 <p>Modern attention uses three roles. Think of a library:</p>
 <ul>
 <li><b>Query $Q$:</b> what I am looking for ("a book about cats").</li>
