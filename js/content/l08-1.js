@@ -37,6 +37,8 @@ DL.lesson({
 <p>A convolutional layer with 20 filters of size $3\times3$ for a colour image needs only $3\cdot3\cdot3\cdot20 + 20 = 560$. And this number does not depend on the image size!</p>
 
 <h2>Convolution: a small window slides over the image</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/convolution.jpg" src="videos/convolution.mp4" aria-label="Video lesson: the convolution, step by step with numbers"></video><figcaption>Video lesson, 10 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p>Multiply each patch with the kernel, add the products, then add the bias $-1$:</p><p>Top left: $1\cdot0+0\cdot1+3\cdot1+1\cdot0-1=3-1=2$</p><p>Top right: $0\cdot0+2\cdot1+1\cdot1+0\cdot0-1=3-1=2$</p><p>Bottom left: $3\cdot0+1\cdot1+0\cdot1+2\cdot0-1=1-1=0$</p><p>Bottom right: $1\cdot0+0\cdot1+2\cdot1+1\cdot0-1=2-1=1$</p><p>Feature map: $\begin{pmatrix}2&2\\0&1\end{pmatrix}$.</p></details>
 <p>A <b>kernel</b> (or filter) is a small matrix of weights, for example $3\times3$. Put it on a part of the image, multiply number by number, and add everything. The result is one number. Then move the kernel and repeat. All results together form the <b>feature map</b>.</p>
 <div class="box easy"><b>In plain words</b><p>You hold a small magnifying glass with a pattern on it and move it over a photo. At each place you note: "How well does the pattern fit here?" The feature map is your list of notes.</p></div>
 <figure class="widget" data-widget="conv"></figure>
