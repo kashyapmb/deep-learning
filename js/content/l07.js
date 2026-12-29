@@ -236,6 +236,8 @@ $$\mathcal L(w,\lambda) = L(w) + \lambda\left(\|w\|_2^2 - t\right)$$
 <figure class="widget" data-widget="l1l2"></figure>
 
 <h2>Dropout</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/dropout.jpg" src="videos/dropout.mp4" aria-label="Video lesson: dropout, inverted dropout and why it works"></video><figcaption>Video lesson, 12 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>Inverted dropout, training.</b> Factor: $\frac{1}{1-0.2}=1.25$. Mask and factor: $(1\cdot1,\;5\cdot1,\;2\cdot0,\;4\cdot1)\cdot1.25=(1.25,\;6.25,\;0,\;5)$.</p><p><b>Classic dropout, test.</b> All neurons are on. Multiply by $1-p=0.8$: $(0.8,\;4,\;1.6,\;3.2)$.</p><p><b>Networks:</b> each neuron is on or off, so $2^3=8$ different networks.</p></details>
 <p>In every training step, each neuron of a layer is switched off with probability $p$. The remaining values are multiplied by $\frac{1}{1-p}$, so that the total signal stays the same on average.</p>
 <div class="box easy"><b>In plain words</b><p>In a group project, a random person is ill every day. So nobody can depend on one expert, and everyone must learn something useful. The team becomes stronger.</p></div>
 <figure class="widget" data-widget="dropout"></figure>
