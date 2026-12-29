@@ -91,6 +91,10 @@
   const setMenu = (open) => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); menu.replaceChildren(icon(open ? 'cross' : 'menu')); if (open) nav.scrollTop = 0; };
   const closeMenu = () => setMenu(false), menuOpen = () => nav.classList.contains('open');
   menu.addEventListener('click', () => setMenu(!menuOpen()));
+  /* Focus boxes in the video player only while the Tab key is used. The player keeps its clicks for itself, so a mouse move ends this too */
+  const byTab = (on) => document.documentElement.classList.toggle('by-tab', on);
+  addEventListener('keydown', (e) => { if (e.key === 'Tab') byTab(true); }, true);
+  for (const type of ['pointerdown', 'pointermove']) addEventListener(type, () => byTab(false), { capture: true, passive: true });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuOpen()) { closeMenu(); menu.focus(); } });
   document.addEventListener('click', (e) => { const path = e.composedPath(); if (menuOpen() && !path.includes(nav) && !path.includes(menu)) closeMenu(); });
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });

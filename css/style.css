@@ -196,7 +196,16 @@ details > div { padding-bottom: .5rem; }
 .why { margin: .85rem 0 0; }
 .why:not(:empty) { background: var(--panel); border-radius: var(--radius-s); padding: .85rem 1.1rem; }
 .lesson-video { margin: 1.25rem 0 1rem; }
-.lesson-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); }
+.lesson-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); color-scheme: dark; /* white loading circle, also on the light page */ }
+/* The browser draws a box around a button of the player after a click and a key. Only people who use the Tab key need it (app.js sets .by-tab) */
+:root:not(.by-tab) video::-webkit-media-controls-play-button { outline: none; }
+:root:not(.by-tab) video::-webkit-media-controls-mute-button { outline: none; }
+:root:not(.by-tab) video::-webkit-media-controls-fullscreen-button { outline: none; }
+:root:not(.by-tab) video::-webkit-media-controls-timeline { outline: none; }
+:root:not(.by-tab) video::-webkit-media-controls-volume-slider { outline: none; }
+:root:not(.by-tab) video::-webkit-media-controls-overlay-play-button { outline: none; }
+:root:not(.by-tab) video::-webkit-media-controls-toggle-closed-captions-button { outline: none; }
+:root:not(.by-tab) video:focus-visible { outline: none; }
 .lesson-video figcaption { margin-top: .5rem; color: var(--soft); font-size: .97rem; line-height: 1.5; }
 @media print { .lesson-video { display: none; } }
 
