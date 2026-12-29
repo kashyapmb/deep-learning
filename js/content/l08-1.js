@@ -68,6 +68,8 @@ def conv2d(X, W, b=0.0, stride=1, pad=0):
 <p>In the old days, people designed kernels by hand (Sobel for edges, Gauss for blur). In a CNN <b>the numbers in the kernel are learned</b>.</p>
 
 <h2>Stride, padding and output size</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/convolution-output-size.jpg" src="videos/convolution-output-size.mp4" aria-label="Video lesson: stride, padding, channels and parameters"></video><figcaption>Video lesson, 13 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>(a)</b> $\left\lfloor\frac{28+2\cdot2-5}{2}\right\rfloor+1=\left\lfloor\frac{27}{2}\right\rfloor+1=13+1=14$.</p><p><b>(b)</b> One feature map for each filter: $16\times14\times14$ (channels, height, width).</p><p><b>(c)</b> A colour image has $3$ channels: $5\cdot5\cdot3\cdot16+16=1200+16=1216$ parameters.</p></details>
 <ul>
 <li><b>Stride $s$:</b> how far the kernel moves. Stride 2 makes the output about half as big.</li>
 <li><b>Padding $p$:</b> a border of zeros around the image (<b>zero padding</b>). Without it, the image shrinks in every layer, and border pixels are used less often. $p$ is the number of zeros on <b>each side</b>.</li>
