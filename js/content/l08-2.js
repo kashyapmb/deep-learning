@@ -86,6 +86,8 @@ $$\text{ELBO} = \mathbb E_{z}\big[\log d_\theta(x|z)\big] - KL\big(e_\phi(z|x)\,
 <p>We make the ELBO as <b>large</b> as possible. This is the same as making the VAE loss as <b>small</b> as possible: the first part becomes the reconstruction loss, the second part is the KL term.</p></details>
 
 <h2>Generative or discriminative?</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/generative-models.jpg" src="videos/generative-models.mp4" aria-label="Video lesson: generative and discriminative models and the theorem of Bayes"></video><figcaption>Video lesson, 13 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>1.</b> Broken and alarm: $0.8\cdot0.1=0.08$. Good and alarm: $0.2\cdot0.9=0.18$.</p><p>$p(\text{alarm})=0.08+0.18=0.26$.</p><p>$p(\text{broken}|\text{alarm})=\frac{0.08}{0.26}\approx0.31$.</p><p><b>2.</b> The VAE. It is a generative model and learns $p(x,z)$. Logistic regression is discriminative and learns only the probability of the class for a given $x$.</p></details>
 <ul>
 <li>A <b>discriminative</b> model learns the border between classes: $p(\text{class}\,|\,x)$. It can say "this is a cat".</li>
 <li>A <b>generative</b> model learns how the data itself looks: $p(x, z) = p(x|z)\,p(z)$. It can classify <b>and</b> create a new cat.</li>
