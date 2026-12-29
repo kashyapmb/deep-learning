@@ -58,6 +58,8 @@ $$\text{LSTM: } 4\,(n\cdot h + h\cdot h + h), \qquad \text{GRU: } 3\,(n\cdot h +
 <div class="box trap"><b>The bottleneck</b><p>The whole sentence, short or 50 words long, must fit into one vector $c$. The beginning of long sentences is lost.</p></div>
 
 <h2>Attention: look at the important parts</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/attention.jpg" src="videos/attention.mp4" aria-label="Video lesson: sequence to sequence models and attention"></video><figcaption>Video lesson, 15 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>1.</b> $e^0=1$, $e^1\approx2.718$, $e^2\approx7.389$. The sum is $\approx11.107$.</p><p>$\alpha_1\approx0.090$, $\alpha_2\approx0.245$, $\alpha_3\approx0.665$.</p><p>$c\approx0.090\cdot2+0.245\cdot(-1)+0.665\cdot3\approx1.93$.</p><p><b>2.</b> Equal scores give equal weights: $\frac13$ each. $c=\frac{2-1+3}{3}=\frac43\approx1.33$, the simple average.</p></details>
 <p>The idea of Bahdanau: do not use one context for everything. For <b>each output word</b>, look back at <b>all</b> encoder states $h_1,\dots,h_m$ and decide which ones are important now.</p>
 <ol>
 <li><b>Score:</b> how well does encoder state $h_i$ fit the last decoder state? For output word $j$: $\;e_i = \text{align}(h_i, s_{j-1})$. The first word uses $s_0 = h_m$. ($s_j$ does not exist yet, because it needs $c_j$.)</li>
