@@ -38,6 +38,8 @@ loss = nn.functional.mse_loss(x_new, x)      # the target is the input itself</c
 <div class="box trap"><b>Why a normal autoencoder is bad at creating new data</b><p>It gives each image one fixed point $z$. Between those points there are gaps that the decoder never learned. A random $z$ often gives nonsense.</p></div>
 
 <h2>Variational autoencoder (VAE)</h2>
+<figure class="lesson-video"><video controls preload="none" poster="videos/variational-autoencoder.jpg" src="videos/variational-autoencoder.mp4" aria-label="Video lesson: the variational autoencoder, KL divergence and the ELBO"></video><figcaption>Video lesson, 15 minutes. Hindi with English maths, spoken by an AI voice. The text below explains the same topic.</figcaption></figure>
+<details><summary>Solution of the practice task in the video</summary><p><b>KL, entry 1:</b> $\mu=1$, $\sigma=1$: $-\frac12(1+\ln1-1-1)=0.5$.</p><p><b>KL, entry 2:</b> $\mu=0$, $\sigma=2$: $-\frac12(1+\ln4-0-4)\approx-\frac12(1+1.386-4)\approx0.807$.</p><p>Together: $\text{KL}\approx0.5+0.807=1.307$.</p><p><b>Code:</b> $z=\mu+\sigma\odot\varepsilon=(1+1\cdot0.5,\ 0+2\cdot(-1))=(1.5,\,-2)$.</p></details>
 <p>A VAE does not give a point. The encoder gives a <b>small cloud</b> for each input: a mean $\mu$ and a standard deviation $\sigma$. (The lecture calls the $\sigma$ vector "variance". In $z = \mu+\sigma\odot\varepsilon$ it is used as the standard deviation.) Then we take a random $z$ from this cloud. Clouds overlap, so the space has no gaps.</p>
 <figure class="widget" data-widget="latent"></figure>
 <h3>The loss has two parts</h3>
