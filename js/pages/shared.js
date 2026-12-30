@@ -13,7 +13,7 @@
   W.examDay = () => DL.plan.parseDay(store.get('examDate', ''));
   W.state = () => {
     const levels = W.levels(), progress = W.progress(), exams = store.get('exams', {});
-    return { progress, levels, exams, due: DL.cards.count(DL.cards.all(), store.get('cards', {}), DL.plan.day()).due };
+    return { progress, levels, exams, due: DL.cards.count(DL.cards.all(), store.get('cards', {}), DL.plan.day()).due, watch: Object.keys(W.watched()).length ? W.nextVideo() : null };
   };
 
   W.lesson = (id) => DL.lessons.find((l) => l.id === id);

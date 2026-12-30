@@ -25,11 +25,13 @@
     return [...(read.length ? read : open)].sort((a, b) => (levels[a.id] || 0) - (levels[b.id] || 0))[0] || null;
   };
 
-  /* At most four things for today: { kind, href, title, minutes } */
+  /* At most five things for today: { kind, href, title, minutes } */
   P.today = (state) => {
     const { progress, exams, due } = state, list = [];
     const lesson = DL.lessons.find((l) => !progress[l.id]?.done), begun = DL.lessons.some((l) => progress[l.id]?.done) || Object.keys(state.levels).length > 0;
     if (lesson) list.push({ kind: 'Read', href: '#/l/' + lesson.id, title: `Lecture ${lesson.id}: ${lesson.title}`, minutes: lesson.mins });
+    /* state.watch = { video, at }: only for people who use the videos */
+    if (state.watch) { const { video, at } = state.watch; list.push({ kind: 'Watch', href: '#/videos/v-' + video.name, title: DL.search.title(video.title) + (at ? `, from ${DL.watch.clock(at)}` : ''), minutes: Math.max(1, Math.ceil(video.minutes - at / 60)) }); }
     const skill = begun ? P.weakest(state) : null;
     if (skill) list.push({ kind: 'Calculate', href: '#/train/' + skill.id, title: skill.name, minutes: skill.minutes });
     if (due) list.push({ kind: 'Repeat', href: '#/cards', title: `${due} ${due === 1 ? 'card is' : 'cards are'} due`, minutes: Math.ceil(due / 3) });

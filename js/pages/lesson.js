@@ -14,7 +14,7 @@
 
   DL.pages.lesson = (l) => {
     const i = DL.lessons.indexOf(l), body = W.html(l.body), scoreText = h('p', { class: 'meta' }), skills = W.skillsOf([l.id]);
-    W.addBoxIcons(body);
+    W.addBoxIcons(body); W.players(body);
     const showScore = () => { const q = W.progress()[l.id]?.quiz; scoreText.textContent = q ? `Your last result: ${q}` : ''; };
     const done = button('', () => { W.update(l.id, { done: !W.progress()[l.id]?.done }); label(); });
     const label = () => { const is = !!W.progress()[l.id]?.done; done.className = 'btn ' + (is ? 'is-done' : 'main'); done.replaceChildren(icon('check'), is ? 'Done (click to undo)' : 'Mark lecture as done'); };

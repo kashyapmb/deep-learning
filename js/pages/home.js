@@ -54,7 +54,7 @@
       h('section', { class: 'intro' }, h('div', { class: 'wide' },
         h('div', { class: 'hello' }, h('h1', {}, 'From the first neuron to a 1.0'),
           h('div', {}, h('p', { class: 'lead' }, 'All 12 deep learning lectures in simple English, with small numbers that you can calculate by hand. Then tasks, cards and mock exams.'),
-            h('a', { class: 'btn main', href: next ? '#/l/' + next.id : '#/exam' }, !next ? 'All lectures done: take a mock exam' : count ? `Continue with lecture ${next.id}` : 'Start with lecture 01', icon('next')))),
+            h('div', { class: 'steps' }, h('a', { class: 'btn main', href: next ? '#/l/' + next.id : '#/exam' }, !next ? 'All lectures done: take a mock exam' : count ? `Continue with lecture ${next.id}` : 'Start with lecture 01', icon('next')), h('a', { class: 'btn', href: '#/videos' }, `Watch the ${DL.videos().length} videos`)))),
         net(p, next))),
       h('div', { class: 'wide' },
         W.sheet({ caption: 'Your practice as an exam sheet', first: 'My points', goal: true, cols: DL.train.areas.map((a, i) => ({ name: a.name, href: '#/train/area-' + (i + 1), points: started ? points[i] : null })),

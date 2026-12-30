@@ -22,6 +22,8 @@
 .hello h1 { font-size: clamp(2.75rem, 1.2rem + 4.6vw, 5rem); font-weight: 800; line-height: .98; letter-spacing: -.035em; word-spacing: .05em; margin: 0; max-width: 11ch; text-wrap: balance; }
 .hello .lead { color: var(--band-soft); margin-bottom: 1.5rem; max-width: 34rem; }
 .hello .btn.main { background: #fff; border-color: #fff; color: #142a96; padding: .8rem 1.5rem; font-size: 1.0625rem; }
+.hello .btn:not(.main) { background: none; border-color: var(--band-line); color: #fff; padding: .8rem 1.25rem; font-size: 1.0625rem; }
+.hello .btn:not(.main):hover { background: var(--band-deep); border-color: #fff; }
 .hello .btn.main:hover { background: var(--band-soft); border-color: var(--band-soft); }
 .net { --row: 5.25rem; display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 4.25rem minmax(0, 1fr)); }
 .layer { display: grid; grid-template-rows: auto auto; align-content: end; }
@@ -48,9 +50,9 @@
 .home > .wide > .sheet { margin-top: -5.5rem; position: relative; }
 .sheet-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .sheet-cols li { margin: 0; border-right: 1px solid var(--line); display: grid; }
-.sheet-cols a { display: grid; grid-template-rows: 1fr auto auto; gap: .85rem; padding: 1rem 1rem .85rem; color: var(--ink); text-decoration: none; transition: background .15s; }
+.sheet-cols a { display: grid; grid-template-rows: 1fr auto auto; gap: .85rem; padding: 1rem .75rem .85rem 1rem; color: var(--ink); text-decoration: none; transition: background .15s; }
 .sheet-cols a:hover { background: var(--fwd-bg); }
-.sheet-name { line-height: 1.3; font-weight: 600; overflow-wrap: break-word; }
+.sheet-name { font-size: 1rem; line-height: 1.3; font-weight: 600; overflow-wrap: break-word; }
 .sheet-name b { display: block; font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
 .sheet .squares { grid-auto-flow: row; grid-template-columns: repeat(5, 1.05rem); gap: 0; padding: 1px 0 0 1px; justify-self: start; }
 .sheet .squares i { width: 1.05rem; height: 1.05rem; margin: -1px 0 0 -1px; border: 1px solid var(--line); border-radius: 0; }
