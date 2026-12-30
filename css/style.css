@@ -42,6 +42,9 @@ li::marker { color: var(--soft); font-variant-numeric: normal; }
 .short { white-space: nowrap; }
 a { color: var(--fwd); text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent); }
 a:hover { text-decoration-color: currentcolor; }
+/* No blinking text cursor in normal text when the browser has caret browsing (F7) switched on. Fields keep theirs */
+html { caret-color: transparent; }
+input, textarea { caret-color: var(--fwd); }
 ::selection { background: var(--fwd); color: var(--on); }
 :focus-visible { outline: 2px solid var(--fwd); outline-offset: 2px; border-radius: 4px; }
 main:focus, [tabindex='-1']:focus { outline: none; }
