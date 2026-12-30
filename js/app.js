@@ -88,6 +88,8 @@
     main.replaceChildren(build()); mountWidgets(main); DL.renderMath(main); drawNav(); closeMenu();
   };
 
+  W.redraw = render;
+
   const setMenu = (open) => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); menu.replaceChildren(icon(open ? 'cross' : 'menu')); if (open) nav.scrollTop = 0; };
   const closeMenu = () => setMenu(false), menuOpen = () => nav.classList.contains('open');
   menu.addEventListener('click', () => setMenu(!menuOpen()));

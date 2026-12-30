@@ -45,6 +45,7 @@
   UI.store = {
     get(key, fallback) { try { const v = localStorage.getItem('dl.' + key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } },
     set(key, value) { try { localStorage.setItem('dl.' + key, JSON.stringify(value)); } catch { /* private mode: progress is simply not kept */ } },
+    remove(key) { try { localStorage.removeItem('dl.' + key); } catch { /* private mode: nothing was kept */ } },
   };
 
   UI.button = (text, onclick, cls = '') => UI.h('button', { type: 'button', class: 'btn ' + cls, onclick }, text);

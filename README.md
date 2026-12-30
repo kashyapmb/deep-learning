@@ -6,10 +6,11 @@ A study website in simple English for a deep learning exam:
 - **Calculate**: 72 kinds of exam calculations. Every task has new numbers, the site checks the result, and the solution shows every step
 - **Cards**: exam questions, formulas and words. A card that you know comes back after 1, 3, 7, 16 and 35 days
 - **12 mock exams** with clock, points table, grade and advice. They can be printed without the solutions
+- **Videos**: 54 lessons in Hindi with English maths. The site remembers where you stopped and what you have watched
 - Formula page, word list, and a search over everything (Ctrl+K)
 
 ## Open it
-Double-click `index.html`. It works without internet and without installation. Your progress is saved in the browser, only on your computer.
+Double-click `index.html`. It works without internet and without installation. Your progress is saved in the browser, only on your computer. On the start page you can save it to a file and load it on another device.
 
 ## Share it
 Upload the contents of this `website` folder to any static host (GitHub Pages, Netlify, Cloudflare Pages).

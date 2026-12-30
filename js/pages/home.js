@@ -1,6 +1,6 @@
 /* Start page: the course as a neural network, the score sheet, and what to do today */
 (function (DL) {
-  const { h, s, icon, store } = DL.ui, W = DL.site, P = DL.plan;
+  const { h, s, icon, store, button } = DL.ui, W = DL.site, P = DL.plan;
   const PARTS = W.PARTS = [...new Set(DL.lessons.map((l) => l.part))].map((name) => ({ name, lessons: DL.lessons.filter((l) => l.part === name) }));
 
   /* One layer for each part of the course, one neuron for each lecture.
@@ -45,6 +45,27 @@
     ['Take the mock exams', 'Use a clock, paper and only your own notes. Then repeat the topics where you lost points.'],
   ];
 
+  /* Progress as a file: for a second device, or before the browser data is deleted */
+  const keep = () => {
+    const B = DL.backup, note = h('p', { role: 'status' });
+    const save = () => {
+      const url = URL.createObjectURL(new Blob([B.write((key) => store.get(key))], { type: 'application/json' })), day = new Date().toISOString().slice(0, 10);
+      h('a', { href: url, download: `deep-learning-progress-${day}.json` }).click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+      note.textContent = 'Saved in your downloads. Open this page on the other device and load the file there.';
+    };
+    const load = async () => {
+      const [file] = input.files; input.value = ''; if (!file) return;
+      const data = B.read(await file.text().catch(() => ''));
+      if (!data) { note.textContent = 'This is not a progress file of this site. Choose the file that "Save to a file" made. Nothing was changed.'; return; }
+      if (B.keys.some((key) => store.get(key)) && !confirm('Replace the progress in this browser with the file?')) return;
+      B.keys.forEach((key) => (key in data ? store.set(key, data[key]) : store.remove(key)));
+      W.redraw(); document.querySelector('.keep [role=status]').textContent = 'Your progress is loaded.';
+    };
+    const input = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: load });
+    return h('section', { class: 'block keep' }, h('div', {}, h('h2', {}, 'Take your progress with you'), h('p', {}, 'Your points, cards and videos are saved only in this browser. Save them to a file to go on with your phone or another computer.')),
+      h('div', {}, h('div', { class: 'steps' }, button('Save to a file', save), button('Load a file', () => input.click()), input), note));
+  };
+
   DL.pages.home = () => {
     const state = W.state(), { progress: p, levels } = state, next = DL.lessons.find((l) => !p[l.id]?.done), count = DL.lessons.filter((l) => p[l.id]?.done).length;
     const points = DL.train.areas.map((a) => DL.train.points(a, state)), started = points.some((x) => x > 0);
@@ -66,6 +87,7 @@
             h('p', {}, 'Colours have a meaning on every page: ', h('b', { class: 'key-fwd' }, 'blue'), ' is data moving forward to an answer, ', h('b', { class: 'key-back' }, 'orange'), ' is the error coming back, ', h('b', { class: 'key-ok' }, 'green'), ' is correct or done.')),
           h('figure', { class: 'widget', 'data-widget': 'playground', 'data-mini': '1' })),
         h('section', { class: 'block' }, h('h2', {}, 'How to study with this site'), h('ol', { class: 'how' }, HOW.map(([name, text]) => h('li', {}, h('h3', {}, name), h('p', {}, text))))),
-        h('p', { class: 'foot' }, W.NOTE, ' Your progress stays in this browser.')));
+        keep(),
+        h('p', { class: 'foot' }, W.NOTE)));
   };
 })(globalThis.DL);
