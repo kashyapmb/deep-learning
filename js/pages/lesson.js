@@ -14,7 +14,7 @@
 
   DL.pages.lesson = (l) => {
     const i = DL.lessons.indexOf(l), body = W.html(l.body), scoreText = h('p', { class: 'meta' }), skills = W.skillsOf([l.id]);
-    W.addBoxIcons(body); W.players(body);
+    W.players(body);
     const showScore = () => { const q = W.progress()[l.id]?.quiz; scoreText.textContent = q ? `Your last result: ${q}` : ''; };
     const done = button('', () => { W.update(l.id, { done: !W.progress()[l.id]?.done }); label(); });
     const label = () => { const is = !!W.progress()[l.id]?.done; done.className = 'btn ' + (is ? 'is-done' : 'main'); done.replaceChildren(icon('check'), is ? 'Done (click to undo)' : 'Mark lecture as done'); };
@@ -24,7 +24,7 @@
     const sections = [...body.querySelectorAll('h2')].map((x) => { x.id = DL.search.headId(x.innerHTML); return [x, x.textContent]; });
     return W.withToc('lesson', '#/l/' + l.id,
       h('header', { class: 'head' }, h('h1', {}, l.title), h('p', { class: 'lead' }, l.what),
-        h('p', { class: 'facts' }, h('span', {}, icon('clock'), `Lecture ${l.id}, about ${l.mins} minutes`), h('span', {}, icon('slides'), `In your course slides: ${l.slides}`))),
+        h('p', { class: 'facts' }, h('span', {}, `Lecture ${l.id}, about ${l.mins} minutes`), h('span', {}, `In your course slides: ${l.slides}`))),
       h('div', { class: 'content' }, body,
         practice, h('p', {}, 'Take a pen and paper. Try first, then open the hint, and only then the solution.'), l.practice.map(taskCard),
         calc, h('p', {}, 'Each of these gives you a new task every time. Three correct tasks in a row fill the three squares.'), W.skillList(skills),

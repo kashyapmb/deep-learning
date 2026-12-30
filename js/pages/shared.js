@@ -1,6 +1,6 @@
 /* Parts that several pages use: saved state, the score sheet, the list of sections */
 (function (DL) {
-  const { h, icon, store } = DL.ui, T = DL.train, W = DL.site = {};
+  const { h, store } = DL.ui, T = DL.train, W = DL.site = {};
   DL.pages = {};
   W.NOTE = 'Unofficial study notes in our own words, made by students for students. Not an official page of the university or the professor. For the original slides, use Moodle.';
 
@@ -42,9 +42,6 @@
       foot ? h('p', { class: 'sheet-foot' }, foot) : null);
   };
   W.SCALE_NOTE = `The grade is only an estimate, based on an earlier exam: about ${T.SCALE.at(-1)[0]} points for a 4.0 and about ${T.SCALE[0][0]} for a 1.0. Your exam may use another scale, so aim for ${T.SAFE} or more.`;
-
-  const BOX_ICONS = ['easy', 'trap', 'keep'];
-  W.addBoxIcons = (root) => root.querySelectorAll('.box > b:first-child').forEach((b) => b.prepend(icon(BOX_ICONS.find((c) => b.parentNode.classList.contains(c)) || 'example')));
 
   /* Page with a list of its sections. On wide screens the list stays visible and shows where you are. */
   let spy = null;

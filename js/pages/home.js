@@ -4,7 +4,7 @@
   const PARTS = W.PARTS = [...new Set(DL.lessons.map((l) => l.part))].map((name) => ({ name, lessons: DL.lessons.filter((l) => l.part === name) }));
 
   /* One layer for each part of the course, one neuron for each lecture.
-     When the page opens, one signal runs forward (white) and one error runs back (orange). */
+     When the page opens, one signal runs forward (blue) and one error runs back (orange). */
   const gap = (from, to, i) => {
     const y = (k) => k * 100 + 50, lines = [], signals = [];
     from.lessons.forEach((a, j) => to.lessons.forEach((b, k) => {
@@ -17,7 +17,7 @@
   const neuron = (l, p, next) => {
     const done = p[l.id]?.done;
     return h('li', {}, h('a', { href: '#/l/' + l.id, class: 'neuron' + (done ? ' done' : l === next ? ' next' : '') },
-      h('span', { class: 'n' }, done ? icon('check') : l.id), h('span', {}, l.title, done ? h('span', { class: 'hide' }, ', done') : null)));
+      h('span', { class: 'n' }, l.id), h('span', {}, l.title, done ? icon('check') : null, done ? h('span', { class: 'hide' }, ', done') : null)));
   };
   const net = (p, next) => h('nav', { class: 'net', 'aria-label': 'All lectures' }, PARTS.flatMap((part, i) => [
     i ? gap(PARTS[i - 1], part, i - 1) : null,
@@ -59,10 +59,10 @@
       if (!data) { note.textContent = 'This is not a progress file of this site. Choose the file that "Save to a file" made. Nothing was changed.'; return; }
       if (B.keys.some((key) => store.get(key)) && !confirm('Replace the progress in this browser with the file?')) return;
       B.keys.forEach((key) => (key in data ? store.set(key, data[key]) : store.remove(key)));
-      W.redraw(); document.querySelector('.keep [role=status]').textContent = 'Your progress is loaded.';
+      W.redraw(); document.querySelector('.take [role=status]').textContent = 'Your progress is loaded.';
     };
     const input = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: load });
-    return h('section', { class: 'block keep' }, h('div', {}, h('h2', {}, 'Take your progress with you'), h('p', {}, 'Your points, cards and videos are saved only in this browser. Save them to a file to go on with your phone or another computer.')),
+    return h('section', { class: 'block take' }, h('div', {}, h('h2', {}, 'Take your progress with you'), h('p', {}, 'Your points, cards and videos are saved only in this browser. Save them to a file to go on with your phone or another computer.')),
       h('div', {}, h('div', { class: 'steps' }, button('Save to a file', save), button('Load a file', () => input.click()), input), note));
   };
 
@@ -73,9 +73,9 @@
     const row = (l) => h('li', {}, h('a', { href: '#/l/' + l.id }, h('span', { class: 'n' }, l.id), h('span', {}, h('strong', {}, l.title), h('span', { class: 'what' }, l.what)), status(l), icon('next')));
     return h('div', { class: 'home' },
       h('section', { class: 'intro' }, h('div', { class: 'wide' },
-        h('div', { class: 'hello' }, h('h1', {}, 'From the first neuron to a 1.0'),
-          h('div', {}, h('p', { class: 'lead' }, 'All 12 deep learning lectures in simple English, with small numbers that you can calculate by hand. Then tasks, cards and mock exams.'),
-            h('div', { class: 'steps' }, h('a', { class: 'btn main', href: next ? '#/l/' + next.id : '#/exam' }, !next ? 'All lectures done: take a mock exam' : count ? `Continue with lecture ${next.id}` : 'Start with lecture 01', icon('next')), h('a', { class: 'btn', href: '#/videos' }, `Watch the ${DL.videos().length} videos`)))),
+        h('div', { class: 'hello' }, h('div', {}, h('h1', {}, 'From the first neuron to a 1.0'),
+          h('p', { class: 'lead' }, 'All 12 deep learning lectures in simple English, with small numbers that you can calculate by hand. Then tasks, cards and mock exams.'),
+            h('div', { class: 'steps' }, h('a', { class: 'btn main', href: next ? '#/l/' + next.id : '#/exam' }, !next ? 'All lectures done: take a mock exam' : count ? `Continue with lecture ${next.id}` : 'Start with lecture 01', icon('next')), h('a', { class: 'btn', href: '#/videos' }, `Watch the ${DL.videos().length} videos`))), W.workedStep()),
         net(p, next))),
       h('div', { class: 'wide' },
         W.sheet({ caption: 'Your practice as an exam sheet', first: 'My points', goal: true, cols: DL.train.areas.map((a, i) => ({ name: a.name, href: '#/train/area-' + (i + 1), points: started ? points[i] : null })),

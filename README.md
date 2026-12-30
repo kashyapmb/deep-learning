@@ -27,4 +27,4 @@ Upload only this folder. The course PDFs and exercises are for private use and m
 
 After a change, run the tests in the folder above this one: `node --test website-tests/`. They calculate the numbers a second time. Then look at the page that you changed.
 
-Third-party files: KaTeX (MIT) and the font Schibsted Grotesk (OFL). Their licences are in `vendor/`.
+Third-party files: KaTeX (MIT) and the fonts Schibsted Grotesk (OFL) and Latin Modern (GUST Font License). Their licences are in `vendor/`.

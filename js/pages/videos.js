@@ -7,7 +7,7 @@
     const text = h('div', { class: 'video-text' });
     return h('details', { ontoggle: () => {
       if (text.childElementCount) return;
-      text.append(W.html(v.text.replace(/(<\/?)h[23]>/g, '$1h4>'))); W.addBoxIcons(text); DL.mountWidgets(text); DL.renderMath(text);
+      text.append(W.html(v.text.replace(/(<\/?)h[23]>/g, '$1h4>'))); DL.mountWidgets(text); DL.renderMath(text);
     } }, h('summary', {}, 'Read the explanation'), text);
   };
   const entry = (v) => h('section', { class: 'video-entry' }, h('h3', { id: 'v-' + v.name, html: v.title }),
