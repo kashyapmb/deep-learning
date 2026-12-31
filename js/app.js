@@ -61,7 +61,7 @@
   const parts = () => location.hash.split('/').slice(1).map(decodeURIComponent);
   const route = () => {
     const [page, id] = parts(), lesson = W.lesson(id), exam = DL.exams.find((x) => x.id === id), skill = DL.skills.find((s) => s.id === id);
-    if (page === 'l' && lesson) return [lesson.title, () => P.lesson(lesson)];
+    if (page === 'l' && lesson) return [lesson.title, () => P.lesson(lesson), lesson];
     if (page === 'train') return skill ? [skill.name, () => P.task(skill)] : id === 'mix' ? ['Mixed tasks', () => P.task(null)] : ['Calculate', P.train];
     if (page === 'videos') return ['Videos', P.videos];
     if (page === 'cards') return ['Cards', P.cards];
@@ -82,10 +82,10 @@
   };
   const render = () => {
     W.leave(); P.task.current = null; drawn = pageKey();
-    const [title, build] = route();
+    const [title, build, lesson] = route();
     document.title = (title ? title + ' | ' : '') + 'Deep Learning, Step by Step';
     document.body.classList.toggle('at-home', !title);
-    main.replaceChildren(build()); mountWidgets(main); DL.renderMath(main); drawNav(); closeMenu();
+    main.replaceChildren(build()); mountWidgets(main); DL.renderMath(main); drawNav(); closeMenu(); W.study(lesson);
   };
 
   W.redraw = render;

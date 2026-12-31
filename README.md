@@ -7,6 +7,7 @@ A study website in simple English for a deep learning exam:
 - **Cards**: exam questions, formulas and words. A card that you know comes back after 1, 3, 7, 16 and 35 days
 - **12 mock exams** with clock, points table, grade and advice. They can be printed without the solutions
 - **Videos**: 54 lessons in Hindi with English maths. The site remembers where you stopped and what you have watched
+- **Study view** in lectures 01 to 03: the video stays on the left while you read its text on the right, and the next video comes with the next topic. The line between them can be moved
 - Formula page, word list, and a search over everything (Ctrl+K)
 
 ## Open it
@@ -21,6 +22,7 @@ Upload only this folder. The course PDFs and exercises are for private use and m
 - Calculations and cards: `js/train/`
 - Page with all videos: `js/videos.js` reads them from the lecture texts, so a new video appears there by itself
 - Pages: `js/pages/`. The list of addresses is in `js/app.js`
+- Study view: `js/pages/study.js` and `css/study.css`. `PARTS` in `js/study.js` lists the parts of the course that have it. After a change, also run `node --test website-tests/study-view.browser.mjs`. It needs Chrome
 - Animations: `js/widgets/`
 - Video lessons: `videos/`, shown with `<figure class="lesson-video">` in the lecture text
 - Colours and basic layout: `css/style.css`. Pages, phones and print: `css/pages.css`. Animations: `css/widgets.css`

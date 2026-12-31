@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/style.css?v=ecd8dfdb">
 <link rel="stylesheet" href="css/pages.css?v=d6ff5928">
 <link rel="stylesheet" href="css/widgets.css?v=fdba5876">
+<link rel="stylesheet" href="css/study.css?v=e3a55109">
 <script>{let t;try{t=JSON.parse(localStorage.getItem('dl.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}</script>
 </head>
 <body>
@@ -27,7 +28,8 @@
 <header class="top">
   <div class="bar-in">
     <button id="menu" class="btn icon-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"></button>
-    <a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8 24 16 8 24" class="logo-line"/><circle cx="8" cy="8" r="5" class="logo-in"/><circle cx="8" cy="24" r="5" class="logo-in"/><circle cx="24" cy="16" r="5" class="logo-out"/></svg>Deep Learning, Step by Step</a>
+    <a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8 24 16 8 24" class="logo-line"/><circle cx="8" cy="8" r="5" class="logo-in"/><circle cx="8" cy="24" r="5" class="logo-in"/><circle cx="24" cy="16" r="5" class="logo-out"/></svg><span>Deep Learning<span class="brand-more">, Step by Step</span></span></a>
+    <button id="study" type="button" class="btn study-btn" hidden></button>
     <nav class="tools" aria-label="Practise"></nav>
     <button id="search" class="btn search-btn" aria-label="Search the whole site"></button>
     <button id="theme" class="btn icon-btn"></button>
@@ -41,7 +43,7 @@
 <script src="vendor/katex/auto-render.min.js?v=e5372d19"></script>
 <script src="js/core.js?v=a3b26d23"></script>
 <script src="js/math.js?v=26f53a5c"></script>
-<script src="js/ui.js?v=3e871b48"></script>
+<script src="js/ui.js?v=27785ad6"></script>
 <script src="js/widgets/basic.js?v=cb217e64"></script>
 <script src="js/widgets/training.js?v=09c27582"></script>
 <script src="js/widgets/networks.js?v=8ee9d82f"></script>
@@ -79,19 +81,21 @@
 <script src="js/step.js?v=9aacb999"></script>
 <script src="js/videos.js?v=cf9b4683"></script>
 <script src="js/watch.js?v=9775ec07"></script>
+<script src="js/study.js?v=68a0162a"></script>
 <script src="js/search.js?v=70b8d59b"></script>
 <script src="js/quiz.js?v=d696b2b3"></script>
 <script src="js/pages/shared.js?v=3bd259ce"></script>
-<script src="js/pages/player.js?v=51fd98dd"></script>
+<script src="js/pages/player.js?v=7d35a3cd"></script>
 <script src="js/pages/worked-step.js?v=2d26f873"></script>
 <script src="js/pages/home.js?v=cbada237"></script>
 <script src="js/pages/lesson.js?v=37da71d7"></script>
+<script src="js/pages/study.js?v=250ec2d3"></script>
 <script src="js/pages/videos.js?v=8124ee3a"></script>
 <script src="js/pages/reference.js?v=1d3c7b2a"></script>
 <script src="js/pages/exams.js?v=61bacae7"></script>
 <script src="js/pages/train.js?v=beb5941d"></script>
 <script src="js/pages/cards.js?v=3252bb2b"></script>
 <script src="js/pages/search-box.js?v=0db98a65"></script>
-<script src="js/app.js?v=232c4316"></script>
+<script src="js/app.js?v=4afcecd5"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Everything around a video: go on where you stopped, the speed, and the mark "watched" */
 (function (DL) {
   const { h, icon, store, button, select } = DL.ui, V = DL.watch, W = DL.site;
-  const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2], SAVE_EVERY = 5000;
+  const SPEEDS = [0.75, 1, 1.15, 1.25, 1.5, 1.75, 2], SAVE_EVERY = 5000;
   const setSaved = (saved) => store.set('videos', saved), nameOf = (video) => video.getAttribute('src').replace(/^.*\/|\.mp4$/g, '');
   const speed = () => { const v = store.get('speed', 1); return SPEEDS.includes(v) ? v : 1; };
 

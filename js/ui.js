@@ -25,6 +25,8 @@
     next: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     prev: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+    split: '<rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M12 5v14"/>',
+    page: '<rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M7.5 9.5h9M7.5 14.5h9"/>',
   };
   UI.icon = (name) => { const node = UI.s('svg', { viewBox: '0 0 24 24', class: 'icon', 'aria-hidden': 'true' }); node.innerHTML = ICONS[name]; return node; };
   UI.fmt = (x, d = 2) => { const t = Number(x).toFixed(d); return Number(t) === 0 ? (0).toFixed(d) : t.replace('-', '−'); };
